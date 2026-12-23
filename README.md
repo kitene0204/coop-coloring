@@ -8,6 +8,7 @@
 - 편지지: 제목·꾸밈·글꼴을 골라 편지지와 마니또 미션지 인쇄
 - 칠판 카드: 학습목표·활동 1,2,3, 아침 활동 카드, 우리 반 약속판 인쇄
 - 학급 관리: 1인 1역 표, 시간표, 자리 배치도, 생일판
+- 분리배출 이름표: 품목을 적으면 그림과 함께 인쇄
 
 - 앱: https://kitene0204.github.io/coop-coloring/
 - 설명: https://kitene0204.github.io/coop-coloring/explain.html
