@@ -48,8 +48,44 @@
       `<path d="${d}" fill="${bg}" stroke="#111" stroke-width="1" stroke-linejoin="round"/>${glyph}${holes}</svg>`;
   }
 
+  // 걸어 놓은 모습: 낱말이 끊기지 않게 줄을 나누고, 늘어진 끈을 따라 건다
+  function hung() {
+    const rows = [[]];
+    let n = 0;
+    (state.text.match(/(?:\[[^\]]*\]|[^\s\[])+|\[/g) || []).forEach(word => {
+      const parts = (word.match(/\[[^\]]*\]|\S/gu) || [])
+        .map(t => t.length > 1 && t[0] === '[' && t.endsWith(']') ? t.slice(1, -1).trim() : t).filter(Boolean);
+      let row = rows[rows.length - 1];
+      if (row.length && row.filter(Boolean).length + parts.length > 11) rows.push(row = []);
+      if (row.length) row.push(null);   // 낱말 사이 띄우기
+      parts.forEach(t => {
+        if (row.filter(Boolean).length >= 11) rows.push(row = []);
+        row.push({ t, i: n++ });
+      });
+    });
+    const { w, h } = cell(), fw = 84, fh = fw * h / w, gap = 8, sag = 40, W = 1200, rowH = fh + sag + 34;
+    let body = '';
+    rows.forEach((row, r) => {
+      const width = row.reduce((a, it) => a + (it ? fw + gap : fw * .45), 0);
+      const y0 = 22 + r * rowH, yAt = x => y0 + sag * 4 * (x / W) * (1 - x / W);
+      body += `<path d="M0,${y0}Q${W / 2},${y0 + sag * 2} ${W},${y0}" fill="none" stroke="#8a6a45" stroke-width="3"/>`;
+      let x = (W - width) / 2;
+      row.forEach(it => {
+        if (!it) { x += fw * .45; return; }
+        const cx = x + fw / 2, deg = Math.atan(sag * 4 * (1 - 2 * cx / W) / W) * 180 / Math.PI;
+        body += `<g transform="translate(${cx},${yAt(cx)}) rotate(${deg})">` +
+          flag(it.t, it.i).replace(/width="[\d.]+mm" height="[\d.]+mm"/, `x="${-fw / 2}" y="-3" width="${fw}" height="${fh}"`) +
+          `<rect x="-5" y="-10" width="10" height="18" rx="2" fill="#d9a066" stroke="#7a5230"/></g>`;
+        x += fw + gap;
+      });
+    });
+    const H = rows.length * rowH + 20;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="줄에 걸린 가랜드 미리보기">${body}</svg>`;
+  }
+
   function render() {
     const list = tokens(), per = +state.per;
+    $('hung').innerHTML = $('bigHung').innerHTML = list.length ? hung() : '';
     $('preview').innerHTML = list.map(flag).join('');
     $('info').textContent = list.length ? `${list.length}글자 · A4 ${Math.ceil(list.length / per)}장` : '글자를 적어 주세요.';
     $('go').disabled = !list.length;
@@ -81,6 +117,8 @@
   $('fprev').onclick = () => step(-1);
   $('fnext').onclick = () => step(1);
   if (!$('font').value) state.font = $('font').value = DEFAULT.font;
+  $('hung').onclick = () => $('bigDlg').showModal();
+  $('bigDlg').onclick = () => $('bigDlg').close();
   $('go').onclick = () => fontReady().then(() => { render(); fillPrint(); window.print(); });
   window.addEventListener('beforeprint', fillPrint);
   update();

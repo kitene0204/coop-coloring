@@ -92,10 +92,14 @@ textarea{width:100%;font-size:24px;resize:vertical}
 .print{display:block;width:100%;margin-top:14px;font-size:22px;background:#ff6b6b;border-color:#ff6b6b;color:#fff;cursor:pointer}
 small{color:#7d7290}
 #preview{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-#preview svg{width:118px;height:auto;background:#fff;border:1px solid #bbb}
+#preview>svg{width:118px;height:auto;background:#fff;border:1px solid #bbb}
 #print{display:none}
+h2{font-size:17px;font-weight:400;margin:0 0 10px}
+#hung,#bigHung{background:#f7efe2;border-radius:12px}#hung{cursor:zoom-in}
+#hung>svg,#bigHung>svg{display:block;width:100%;height:auto}#bigHung>svg{max-height:84vh}
+dialog{width:97vw;max-width:97vw;max-height:96vh;border:0;border-radius:18px;padding:10px;text-align:center}dialog::backdrop{background:#0008}
 @media print{
-  header,main{display:none}body{background:#fff}#print{display:block}
+  header,main,dialog{display:none}body{background:#fff}#print{display:block}
   .sheet{break-after:page;overflow:hidden;display:flex;align-items:center;justify-content:center}
   .sheet:last-child{break-after:auto}
   .sheet svg{display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -122,9 +126,11 @@ small{color:#7d7290}
     <button type="button" class="print" id="go">🖨️ 인쇄하기</button>
     <small id="info"></small>
   </div>
-  <div class="card"><div id="preview"></div></div>
+  <div class="card"><h2>🎉 다 걸면 이런 모습 <small>(누르면 크게)</small></h2><div id="hung"></div></div>
+  <div class="card"><h2>✂️ 인쇄될 종이</h2><div id="preview"></div></div>
 </main>
+<dialog id="bigDlg"><div id="bigHung"></div><p>누르면 닫혀요</p></dialog>
 <div id="print"></div>
-<script src="garland.js?v=1798000152"></script>
+<script src="garland.js?v=1798000254"></script>
 </body>
 </html>
