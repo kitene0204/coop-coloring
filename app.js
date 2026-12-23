@@ -6,7 +6,9 @@
   const state = Object.assign(
     { theme: 'christmas', level: 2, paper: 'A4', orient: 'l', cols: 5, rows: 4, people: 20, view: 2, palette: 2, seed: 0, grid: true, guide: true, sample: false, names: '', only: '', title: null, sub: null, ui: '' },
     (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })());
-  const theme = () => THEMES.find(t => t.id === state.theme) || THEMES[0];
+  const MINE = { id: 'upload', emoji: '📷', name: '내 그림', title: '', sub: '' };
+  const mine = () => state.theme === 'upload';
+  const theme = () => mine() ? MINE : THEMES.find(t => t.id === state.theme) || THEMES[0];
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { } };
   const clamp = (v, a, b, d) => Number.isFinite(+v) && v !== '' ? Math.max(a, Math.min(b, Math.round(+v))) : d;
 
@@ -19,6 +21,7 @@
   }
   function scene(color, palette) {
     const s = size();
+    if (mine()) return UPLOAD.scene({ aspect: s.w / s.h, line: !color && state.upMode !== 'orig', level: state.upLevel || 2, fill: state.upFill });
     return build({ theme: state.theme, level: state.level, aspect: s.w / s.h, heightMm: s.h, color, palette, title: state.title ?? theme().title, sub: state.sub ?? theme().sub, seed: state.seed });
   }
   const svg = (a, extra = '', attrs = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${a.W} ${a.H}" ${attrs}>${a.body}${extra}</svg>`;
@@ -63,9 +66,13 @@
 
   function render() {
     state.cols = clamp(state.cols, 1, 10, 5); state.rows = clamp(state.rows, 1, 10, 4);
-    chips($('themes'), THEMES.map(t => [t.id, `${t.emoji} ${t.name}`]), state.theme, v => { state.theme = v; state.title = state.sub = null; state.seed = 0; render(); });
+    chips($('themes'), [MINE, ...THEMES].map(t => [t.id, `${t.emoji} ${t.name}`]), state.theme, v => { state.theme = v; state.title = state.sub = null; state.seed = 0; render(); });
     chips($('levels'), Object.entries(LEVELS).map(([k, l]) => [+k, l.name]), state.level, v => { state.level = v; render(); });
-    chips($('views'), [[-1, '✏️ 색칠 도안'], ...PALETTES.map((p, i) => [i, p.name])], state.view, v => { state.view = v; if (v >= 0) state.palette = v; render(); });
+    $('upBox').hidden = !mine();
+    $('upMode').value = state.upMode || 'line'; $('upLevel').value = state.upLevel || 2; $('upFill').checked = !!state.upFill;
+    ['title', 'sub', 'shuffle'].forEach(k => { $(k).disabled = mine(); });
+    $('thumbs').closest('.card').hidden = mine();
+    chips($('views'), mine() ? [[-1, '✏️ 인쇄될 도안'], [state.palette, '🖼️ 원본 보기']] : [[-1, '✏️ 색칠 도안'], ...PALETTES.map((p, i) => [i, p.name])], state.view, v => { state.view = v; if (v >= 0) state.palette = v; render(); });
     $('title').value = state.title ?? theme().title;
     $('sub').value = state.sub ?? theme().sub;
     ['paper', 'orient', 'people', 'cols', 'rows', 'names', 'only'].forEach(k => { $(k).value = state[k]; });
@@ -78,7 +85,7 @@
     const a = scene(state.view >= 0, state.palette);
     $('stage').innerHTML = svg(a, state.grid ? gridLines(a) : '');
     $('thumbs').innerHTML = '';
-    PALETTES.forEach((p, i) => {
+    if (!mine()) PALETTES.forEach((p, i) => {
       const b = document.createElement('button');
       b.type = 'button'; b.setAttribute('aria-pressed', state.view === i);
       b.innerHTML = svg(scene(true, i)) + p.name;
@@ -94,7 +101,7 @@
 
   // 추천: 인원에 딱 맞으면서 완성 그림의 모양이 좋은 칸·줄·종이 방향을 고른다
   const TALL = ['children', 'buddha', 'memorial', 'hangeul'];   // 주인공이 세로로 긴 주제
-  const bannerRatio = () => TALL.includes(state.theme) ? 1.35 : 1.65;
+  const bannerRatio = () => mine() && UPLOAD.ratio() ? UPLOAD.ratio() : TALL.includes(state.theme) ? 1.35 : 1.65;
 
   function options(people) {
     const list = [];
@@ -190,7 +197,7 @@
     }
     $('page').textContent = `@page{size:${s.pw}mm ${s.ph}mm;margin:0}@media print{html,body{margin:0}.sheet{width:${s.pw}mm;height:${s.ph - .3}mm}}`;
     $('print').innerHTML = pages.map(p => `<section class="sheet">${p}</section>`).join('');
-    document.fonts.ready.then(() => window.print());
+    document.fonts.ready.then(() => setTimeout(() => window.print(), 400));
   }
 
   function savePng() {
@@ -268,7 +275,19 @@
   $('vintageBtn').onclick = () => $('bigDlg').showModal();
   $('closeBig').onclick = () => $('bigDlg').close();
   $('bigDlg').onclick = e => { if (e.target !== $('bigDlg').querySelector('img')) $('bigDlg').close(); };
+  $('upFile').onchange = async e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try { await UPLOAD.fromFile(file); } catch { alert('이 그림은 열 수 없어요. JPG나 PNG 파일을 골라 주세요.'); return; }
+    e.target.value = '';
+    state.view = -1;
+    autoSplit();   // 그림 모양에 맞는 나누기를 바로 적용
+  };
+  $('upMode').onchange = e => { state.upMode = e.target.value; render(); };
+  $('upLevel').onchange = e => { state.upLevel = +e.target.value; render(); };
+  $('upFill').onchange = e => { state.upFill = e.target.checked; render(); };
   applyUi();
   render();
   document.fonts.ready.then(preview);
+  UPLOAD.ready.then(() => { if (mine()) render(); });
 })();

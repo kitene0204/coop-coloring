@@ -136,7 +136,13 @@ label{display:block;font-size:14px;color:var(--sub);margin:8px 0 3px}
 </header>
 <main>
   <div>
-    <div class="card"><h2>① 주제</h2><div class="chips" id="themes"></div></div>
+    <div class="card"><h2>① 주제</h2><div class="chips" id="themes"></div>
+      <div id="upBox" hidden>
+        <label>📷 그림 고르기 (이 컴퓨터 안에서만 써요)</label><input type="file" id="upFile" accept="image/*">
+        <label>인쇄 방식</label><select id="upMode"><option value="line">색칠용 선 그림으로 바꾸기</option><option value="orig">원본 그대로 (이미 선 그림이거나 컬러 인쇄)</option></select>
+        <label>선의 양</label><select id="upLevel"><option value="1">적게 (저학년)</option><option value="2">보통</option><option value="3">많이 (고학년)</option></select>
+        <label><input type="checkbox" id="upFill"> 종이에 꽉 채우기 (가장자리가 조금 잘려요)</label>
+      </div></div>
     <div class="card"><h2>② 난이도</h2><div class="chips" id="levels"></div>
       <label>글자 (지우면 그림만)</label><input type="text" id="title" maxlength="24">
       <label>아래 작은 글자 (학교·반 이름도 좋아요)</label><input type="text" id="sub" maxlength="24">
@@ -216,8 +222,9 @@ label{display:block;font-size:14px;color:var(--sub);margin:8px 0 3px}
 </dialog>
 <div id="print"></div>
 <style id="page"></style>
-<script src="art.js?v=e566fa6"></script>
-<script src="scene.js?v=e566fa6"></script>
-<script src="app.js?v=e566fa6"></script>
+<script src="art.js?v=1797999974"></script>
+<script src="scene.js?v=1797999974"></script>
+<script src="upload.js?v=1797999974"></script>
+<script src="app.js?v=1797999974"></script>
 </body>
 </html>
