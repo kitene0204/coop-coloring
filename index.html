@@ -58,6 +58,8 @@ label{display:block;font-size:14px;color:var(--sub);margin:8px 0 3px}
 .row{display:flex;gap:8px}.row>*{flex:1}
 .check{display:flex;align-items:center;gap:8px;color:var(--ink);margin-top:8px}
 .info{font-size:14px;color:var(--sub);margin:8px 0 0;line-height:1.5}
+.howpic{width:100%;height:auto;margin-bottom:8px}
+.how{margin:0;padding-left:20px;font-size:14px;line-height:1.7}
 .print{width:100%;background:var(--point);border-color:var(--point);color:#fff;font-size:20px;padding:12px;margin-bottom:8px}
 .print:hover{filter:brightness(1.05);border-color:var(--point)}
 .minor{width:100%;margin-bottom:6px}
@@ -80,6 +82,17 @@ label{display:block;font-size:14px;color:var(--sub);margin:8px 0 3px}
   .sheet .tag small{font-size:8pt;color:#777;margin-left:6mm}
   .sheet h3{text-align:center;font-weight:400;font-size:17pt;margin:0;padding:8mm 0 4mm}
   .sheet .guide{display:block;margin:0 auto}
+  .sheet .howpic{display:block;width:90mm;margin:3mm auto 0}
+  .sheet .cut-l,.sheet .cut-t{position:absolute;border:0 dashed #000}
+  .sheet .cut-l{left:7.6mm;top:0;bottom:0;border-left-width:.5mm}
+  .sheet .cut-t{top:5.6mm;left:0;right:0;border-top-width:.5mm}
+  .sheet .cut-l span,.sheet .cut-t span{position:absolute;font-size:11pt;line-height:1;white-space:nowrap}
+  .sheet .cut-l,.sheet .cut-t{background:repeating-linear-gradient(45deg,#bbb 0 .5mm,#fff .5mm 1.8mm);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet .cut-l{width:0;padding-left:7.6mm;left:0}
+  .sheet .cut-t{height:5.6mm;top:0;border-top-width:0;border-bottom-width:.5mm}
+  .sheet .cut-l span,.sheet .cut-t span{background:#fff;padding:.5mm;font-weight:700}
+  .sheet .cut-l span{left:1.2mm;top:50%;writing-mode:vertical-rl}
+  .sheet .cut-t span{left:50%;top:.6mm;font-size:9pt}
   .sheet p{text-align:center;font-size:10pt;margin:4mm 8mm}
 }
 </style>
@@ -106,6 +119,15 @@ label{display:block;font-size:14px;color:var(--sub);margin:8px 0 3px}
       <div class="row"><div><label>가로 칸 수</label><input type="number" id="cols" min="1" max="10"></div>
       <div><label>세로 줄 수</label><input type="number" id="rows" min="1" max="10"></div></div>
       <p class="info" id="info"></p>
+    </div>
+    <div class="card"><h2>✂️ 붙이는 방법</h2>
+      <div id="howpic"><svg class="howpic" viewBox="0 0 300 140" role="img" aria-label="2번 종이의 왼쪽 여백을 잘라 1번 종이 위에 겹쳐 붙이는 그림"><g font-family="Jua, Malgun Gothic, sans-serif" fill="#222"><rect x="8" y="24" width="120" height="86" fill="#fff" stroke="#555" stroke-width="1.5"/><rect x="17" y="32" width="104" height="65" fill="#fdf0d5" stroke="#999"/><text x="69" y="72" font-size="20" text-anchor="middle">1</text><rect x="170" y="24" width="120" height="86" fill="#fff" stroke="#555" stroke-width="1.5"/><rect x="179" y="32" width="104" height="65" fill="#fdf0d5" stroke="#999"/><text x="231" y="72" font-size="20" text-anchor="middle">2</text><rect x="170" y="24" width="9" height="86" fill="#ff8a8a"/><path d="M179,20 v94" stroke="#d00" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/><text x="180" y="16" font-size="15" text-anchor="middle" fill="#d00">✂️ 빨간 부분을 잘라요</text><path d="M164,67 H138 M147,59 L137,67 L147,75" fill="none" stroke="#d00" stroke-width="3"/><text x="150" y="132" font-size="15" text-anchor="middle">1번 위에 겹쳐 붙이기</text></g></svg></div>
+      <ol class="how">
+        <li>색칠을 다 한 뒤, 붙이기 직전에 잘라요.</li>
+        <li><b>왼쪽·위쪽 여백만</b> 회색 선을 따라 잘라요. 첫 줄의 위쪽과 첫 칸의 왼쪽은 안 잘라도 돼요.</li>
+        <li>1번부터 왼쪽→오른쪽, 위→아래 순서로, 앞 종이의 여백 위에 <b>겹쳐서</b> 붙여요.</li>
+        <li>아래 번호·이름은 가려지니 뒷면에도 번호를 적어요.</li>
+      </ol>
     </div>
     <div class="card"><h2>④ 인쇄</h2>
       <label>이름 목록 (한 줄에 한 명, 비워 두면 빈칸)</label><textarea id="names" rows="3" placeholder="김하늘&#10;이바다"></textarea>

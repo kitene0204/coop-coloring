@@ -118,8 +118,8 @@
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
   function fullPage(a, s, title, note) {
-    const k = Math.min((s.pw - 20) / a.W, (s.ph - 40) / a.H);
-    return `<h3>${title}</h3>` + svg(a, note.grid ? gridLines(a) : '', `class="guide" width="${a.W * k}mm" height="${a.H * k}mm"`) + `<p>${note.text}</p>`;
+    const k = Math.min((s.pw - 20) / a.W, (s.ph - (note.grid ? 95 : 40)) / a.H);
+    return `<h3>${title}</h3>` + svg(a, note.grid ? gridLines(a) : '', `class="guide" width="${a.W * k}mm" height="${a.H * k}mm"`) + `<p>${note.text}</p>` + (note.grid ? $('howpic').innerHTML : '');
   }
 
   function doPrint(colorOnly) {
@@ -130,13 +130,15 @@
     } else {
       const list = selected(n);
       if (!list.length) { alert(`1부터 ${n} 사이의 번호를 적어 주세요.`); return; }
-      if (state.guide && !state.only.trim()) pages.push(fullPage(scene(false), s, `${name} · 붙이는 순서`, { grid: true, text: `① 색칠 ② 회색 선을 따라 여백 자르기 (자르기 전에 뒷면에 번호 쓰기) ③ 번호 순서대로 붙이기 · 완성 약 ${Math.round(s.w / 10)} × ${Math.round(s.h / 10)}cm` }));
+      if (state.guide && !state.only.trim()) pages.push(fullPage(scene(false), s, `${name} · 붙이는 순서`, { grid: true, text: `① 색칠하고 뒷면에 번호 쓰기 ② 왼쪽·위쪽 여백만 회색 선 따라 자르기 (첫 줄 위, 첫 칸 왼쪽은 그대로) ③ 번호 순서대로 앞 종이 여백 위에 겹쳐 붙이기 · 완성 약 ${Math.round(s.w / 10)} × ${Math.round(s.h / 10)}cm` }));
       if (state.sample) pages.push(fullPage(scene(true, state.palette), s, `${name} · 색칠 예시`, { text: '색은 자유롭게! 여러 장에 걸친 하늘·땅 색만 미리 정해요.' }));
       const a = scene(false), names = state.names.split('\n').map(x => x.trim()).filter(Boolean);
       const cw = a.W / state.cols, ch = a.H / state.rows;
       list.forEach(i => {
         const x = (i - 1) % state.cols, y = Math.floor((i - 1) / state.cols);
         pages.push(`<svg class="tile" xmlns="http://www.w3.org/2000/svg" viewBox="${x * cw} ${y * ch} ${cw} ${ch}" width="${s.tw}mm" height="${s.th}mm" preserveAspectRatio="none">${a.body}</svg>` +
+          (x ? '<div class="cut-l"><span>✂ 자르기</span></div>' : '') +
+          (y ? '<div class="cut-t"><span>✂ 여기를 자르기</span></div>' : '') +
           `<div class="tag"><b>${i}번</b> 이름: ${names[i - 1] ? esc(names[i - 1]) : '______________'} <small>(${y + 1}줄 ${x + 1}칸)</small></div>`);
       });
     }
