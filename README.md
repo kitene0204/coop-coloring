@@ -6,6 +6,7 @@
 - 글자 가랜드: 글자를 적으면 한 장에 한 글자씩 인쇄
 - 사물함 이름표: 명렬표를 붙여 넣고 칸 크기를 정해 인쇄
 - 편지지: 제목·꾸밈·글꼴을 골라 편지지와 마니또 미션지 인쇄
+- 칠판 카드: 학습목표·활동 1,2,3, 아침 활동 카드 인쇄
 
 - 앱: https://kitene0204.github.io/coop-coloring/
 - 설명: https://kitene0204.github.io/coop-coloring/explain.html
