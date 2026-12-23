@@ -88,21 +88,67 @@
     const diff = n - state.people;
     $('info').textContent = `${state.paper} ${n}장 · 완성 크기 약 ${Math.round(s.w / 10)} × ${Math.round(s.h / 10)}cm` +
       (diff > 0 ? ` · ${diff}장이 남아요 (빨리 끝낸 아이에게)` : diff < 0 ? ` · ${-diff}명이 모자라요 (짝 활동 추천)` : ' · 한 명에 한 장!');
+    showRecs();
     save();
   }
 
-  // 인원에 맞는 칸·줄: 완성 그림이 가로로 1.6배 안팎이 되도록
-  function autoSplit() {
-    const s = size(), people = state.people = clamp($('people').value, 2, 60, 20);
-    let best = null;
-    for (let c = 1; c <= 10; c++) for (let r = 1; r <= 10; r++) {
-      const n = c * r;
-      if (n > people + 3) continue;
-      const score = Math.abs(Math.log((c * s.tw) / (r * s.th) / 1.6)) + Math.abs(n - people) * .25;
-      if (!best || score < best.score) best = { c, r, score };
+  // 추천: 인원에 딱 맞으면서 완성 그림의 모양이 좋은 칸·줄·종이 방향을 고른다
+  const TALL = ['children', 'buddha', 'memorial', 'hangeul'];   // 주인공이 세로로 긴 주제
+  const bannerRatio = () => TALL.includes(state.theme) ? 1.35 : 1.65;
+
+  function options(people) {
+    const list = [];
+    let [pw, ph] = PAPERS[state.paper];
+    for (const orient of ['l', 'p']) {
+      const tw = (orient === 'l' ? ph : pw) - 16, th = (orient === 'l' ? pw : ph) - 18;
+      for (let c = 1; c <= 10; c++) for (let r = 1; r <= 10; r++) {
+        const n = c * r;
+        if (n < people || n > people + 6 || (people >= 4 && (c < 2 || r < 2))) continue;
+        list.push({ c, r, n, orient, w: c * tw, h: r * th, ratio: c * tw / (r * th) });
+      }
     }
-    state.cols = best.c; state.rows = best.r;
-    render();
+    return list;
+  }
+
+  function recommend() {
+    const people = state.people, all = options(people);
+    const score = (o, target) => Math.abs(Math.log(o.ratio / target)) + (o.n - people) * .12 + (o.orient === 'p' ? .15 : 0);
+    const picks = [];
+    const add = (tag, why, target, filter) => {
+      const best = all.filter(o => filter(o) && !picks.some(p => p.c === o.c && p.r === o.r && p.orient === o.orient))
+        .sort((a, b) => score(a, target) - score(b, target))[0];
+      if (best) picks.push({ ...best, tag, why });
+    };
+    add('⭐ 가장 추천', '게시판에 걸기 좋은 가로 그림', bannerRatio(), () => true);
+    const other = picks[0] && picks[0].orient === 'l' ? 'p' : 'l';
+    add(other === 'p' ? '📄 종이를 세로로' : '📄 종이를 가로로', '같은 인원, 다른 모양', bannerRatio(), o => o.orient === other);
+    add('🚪 문·기둥용', '위아래로 긴 그림', .72, o => o.ratio < .95);
+    return picks;
+  }
+
+  const left = d => d > 0 ? `${d}장 남음` : '한 명에 한 장';
+  function apply(o) { state.cols = o.c; state.rows = o.r; state.orient = o.orient; render(); }
+
+  function showRecs() {
+    const box = $('recs');
+    box.innerHTML = '';
+    recommend().forEach(o => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', o.c === state.cols && o.r === state.rows && o.orient === state.orient);
+      const mw = o.ratio >= 1 ? 68 : Math.round(68 * o.ratio), mh = o.ratio >= 1 ? Math.round(68 / o.ratio) : 68;
+      b.innerHTML = `<span class="mini" style="width:${mw}px;height:${mh}px;grid-template-columns:repeat(${o.c},1fr)">${'<i></i>'.repeat(o.n)}</span>` +
+        `<span class="txt"><b>${o.tag}</b><br>${state.paper} ${o.orient === 'l' ? '가로' : '세로'} · ${o.c}칸 × ${o.r}줄 = ${o.n}장<br>` +
+        `<small>${Math.round(o.w / 10)} × ${Math.round(o.h / 10)}cm · ${left(o.n - state.people)} · ${o.why}</small></span>`;
+      b.onclick = () => apply(o);
+      box.appendChild(b);
+    });
+  }
+
+  function autoSplit() {
+    state.people = clamp($('people').value, 2, 60, 20);
+    const best = recommend()[0];
+    if (best) apply(best);
   }
 
   function selected(n) {
@@ -167,7 +213,8 @@
   $('paper').innerHTML = Object.keys(PAPERS).map(p => `<option>${p}</option>`).join('');
   ['paper', 'orient'].forEach(k => $(k).onchange = e => { state[k] = e.target.value; render(); });
   ['cols', 'rows'].forEach(k => $(k).onchange = e => { state[k] = clamp(e.target.value, 1, 10, state[k]); render(); });
-  $('people').onchange = e => { state.people = clamp(e.target.value, 2, 60, 20); render(); };
+  $('people').oninput = e => { if (+e.target.value >= 2 && +e.target.value <= 60) { state.people = Math.round(+e.target.value); showRecs(); save(); } };
+  $('people').onchange = () => autoSplit();
   ['title', 'sub'].forEach(k => $(k).onchange = e => { state[k] = e.target.value; preview(); });
   ['names', 'only'].forEach(k => $(k).oninput = e => { state[k] = e.target.value; save(); });
   ['grid', 'guide', 'sample'].forEach(k => $(k).onchange = e => { state[k] = e.target.checked; preview(); });

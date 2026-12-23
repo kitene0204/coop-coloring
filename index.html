@@ -59,6 +59,12 @@ label{display:block;font-size:14px;color:var(--sub);margin:8px 0 3px}
 .check{display:flex;align-items:center;gap:8px;color:var(--ink);margin-top:8px}
 .info{font-size:14px;color:var(--sub);margin:8px 0 0;line-height:1.5}
 .howpic{width:100%;height:auto;margin-bottom:8px}
+#recs{display:grid;gap:6px;margin-top:8px}
+#recs button{display:flex;align-items:center;gap:12px;text-align:left;font-size:14px;line-height:1.45}
+#recs button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--point2)}
+#recs small{color:var(--sub);font-size:12px}
+.mini{display:grid;grid-auto-rows:1fr;gap:1px;flex:none;margin:0 auto}.mini i{background:var(--point2);opacity:.55;border-radius:1px}
+#recs .txt{flex:1}
 .how{margin:0;padding-left:20px;font-size:14px;line-height:1.7}
 .print{width:100%;background:var(--point);border-color:var(--point);color:#fff;font-size:20px;padding:12px;margin-bottom:8px}
 .print:hover{filter:brightness(1.05);border-color:var(--point)}
@@ -114,8 +120,9 @@ label{display:block;font-size:14px;color:var(--sub);margin:8px 0 3px}
     <div class="card"><h2>③ 종이와 나누기</h2>
       <div class="row"><div><label>종이 크기</label><select id="paper"></select></div>
       <div><label>종이 방향</label><select id="orient"><option value="l">가로</option><option value="p">세로</option></select></div></div>
-      <label>우리 반 인원 → 알맞게 나누기</label>
-      <div class="row"><input type="number" id="people" min="2" max="60" value="20"><button id="auto">자동으로 나누기</button></div>
+      <label>우리 반 인원 → 알맞게 나누기 (아래 카드를 누르면 바로 적용)</label>
+      <div class="row"><input type="number" id="people" min="2" max="60" value="20"><button id="auto">✨ 알아서 추천</button></div>
+      <div id="recs"></div>
       <div class="row"><div><label>가로 칸 수</label><input type="number" id="cols" min="1" max="10"></div>
       <div><label>세로 줄 수</label><input type="number" id="rows" min="1" max="10"></div></div>
       <p class="info" id="info"></p>
