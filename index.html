@@ -33,7 +33,7 @@
 :root[data-theme="ocean"]{--bg:#F6E7BC;--glow:#FBF1D3;--glow2:#0992C2;--ink:#06153A;--sub:#35456B;--point2:#0992C2;--card:#FFFCF0;--line:#0AC4E0;--point:#0B2D72}
 *{box-sizing:border-box}
 :root[data-theme] body{background-image:radial-gradient(circle at 10% 0,var(--glow) 0,transparent 40%),radial-gradient(circle at 100% 20%,color-mix(in srgb,var(--glow2) 55%,transparent) 0,transparent 35%)}
-header a#toTag{font-size:16px;border:2px solid var(--point2);color:var(--point2);background:var(--card);border-radius:12px;padding:7px 12px}
+header a#toLetter,header a#toTag{font-size:16px;border:2px solid var(--point2);color:var(--point2);background:var(--card);border-radius:12px;padding:7px 12px}
 header a#toGarland{margin-left:auto;font-size:16px;border:2px solid var(--point);color:var(--point);background:var(--card);border-radius:12px;padding:7px 12px}
 dialog{border:2px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);padding:18px;width:min(380px,92vw)}
 dialog::backdrop{background:#0006}
@@ -132,9 +132,10 @@ label{display:block;font-size:14px;color:var(--sub);margin:8px 0 3px}
 <body>
 <header>
   <a href="./" id="home"><img src="favicon.svg" alt="">뚝딱 교실꾸미기</a>
-  <span>협동화 · 글자 가랜드 · 이름표</span>
+  <span>협동화 · 글자 가랜드 · 이름표 · 편지지</span>
   <a id="toGarland" href="garland.html">🎀 글자 가랜드</a>
   <a id="toTag" href="nametag.html">🏷️ 사물함 이름표</a>
+  <a id="toLetter" href="letter.html">💌 편지지</a>
   <button type="button" id="gear">⚙️ 설정</button>
 </header>
 <main>
