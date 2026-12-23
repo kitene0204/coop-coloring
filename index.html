@@ -65,6 +65,31 @@ label{display:block;font-size:14px;color:var(--sub);margin:8px 0 3px}
 #recs small{color:var(--sub);font-size:12px}
 .mini{display:grid;grid-auto-rows:1fr;gap:1px;flex:none;margin:0 auto}.mini i{background:var(--point2);opacity:.55;border-radius:1px}
 #recs .txt{flex:1}
+#howBtn{display:block;margin:0 auto 10px;font-size:19px;padding:10px 26px;border-color:var(--point);color:var(--point)}
+#howDlg{width:96vw;max-width:96vw;height:94vh;max-height:94vh;text-align:center;padding:2vh 2vw}
+#howDlg h2{font-size:clamp(24px,4.5vh,52px);margin:0 0 1vh}
+#howDlg .howpic{width:100%;height:50vh}
+#howDlg .how{font-size:clamp(18px,3.4vh,40px);line-height:1.5;display:inline-block;text-align:left;margin:1vh 0}
+#howDlg .minor{display:block;font-size:22px}
+.a-scissors{animation:aScissors 8s linear infinite}
+.a-waste{animation:aWaste 8s ease-in infinite}
+.a-line{animation:aLine 8s linear infinite}
+.a-sheet{animation:aSheet 8s ease-in-out infinite}
+.c1{animation:aC1 8s step-end infinite}.c2{animation:aC2 8s step-end infinite}.c3{animation:aC3 8s step-end infinite}
+@keyframes aScissors{0%,8%{transform:translateY(0);opacity:1}36%{transform:translateY(100px);opacity:1}40%,100%{transform:translateY(100px);opacity:0}}
+@keyframes aWaste{0%,37%{transform:translate(0,0);opacity:1}50%,100%{transform:translate(-14px,40px);opacity:0}}
+@keyframes aLine{0%,37%{opacity:1}45%,100%{opacity:0}}
+@keyframes aSheet{0%,52%{transform:translateX(0)}72%,100%{transform:translateX(-28px)}}
+@keyframes aC1{0%{opacity:1}50%,100%{opacity:0}}
+@keyframes aC2{0%{opacity:0}50%{opacity:1}72%,100%{opacity:0}}
+@keyframes aC3{0%{opacity:0}72%,100%{opacity:1}}
+#howDlg .anim{height:56vh}
+#vintageBtn{display:block;width:100%;padding:6px}#vintageBtn img{display:block;width:100%;border-radius:8px}
+#bigDlg{width:96vw;max-width:96vw;max-height:96vh;padding:12px;text-align:center}#bigDlg img{display:block;max-width:100%;max-height:82vh;margin:0 auto 8px;border-radius:8px}
+#puzzle{display:grid;gap:3px;margin:1.5vh auto;transition:gap .8s}
+#puzzle.done{gap:0;box-shadow:0 8px 40px #0004}
+#puzzle svg{display:block;width:100%;height:100%;background:#fff}
+#doneMsg{font-size:clamp(20px,4vh,44px);margin:1vh 0}
 .how{margin:0;padding-left:20px;font-size:14px;line-height:1.7}
 .print{width:100%;background:var(--point);border-color:var(--point);color:#fff;font-size:20px;padding:12px;margin-bottom:8px}
 .print:hover{filter:brightness(1.05);border-color:var(--point)}
@@ -127,15 +152,6 @@ label{display:block;font-size:14px;color:var(--sub);margin:8px 0 3px}
       <div><label>세로 줄 수</label><input type="number" id="rows" min="1" max="10"></div></div>
       <p class="info" id="info"></p>
     </div>
-    <div class="card"><h2>✂️ 붙이는 방법</h2>
-      <div id="howpic"><svg class="howpic" viewBox="0 0 300 140" role="img" aria-label="2번 종이의 왼쪽 여백을 잘라 1번 종이 위에 겹쳐 붙이는 그림"><g font-family="Jua, Malgun Gothic, sans-serif" fill="#222"><rect x="8" y="24" width="120" height="86" fill="#fff" stroke="#555" stroke-width="1.5"/><rect x="17" y="32" width="104" height="65" fill="#fdf0d5" stroke="#999"/><text x="69" y="72" font-size="20" text-anchor="middle">1</text><rect x="170" y="24" width="120" height="86" fill="#fff" stroke="#555" stroke-width="1.5"/><rect x="179" y="32" width="104" height="65" fill="#fdf0d5" stroke="#999"/><text x="231" y="72" font-size="20" text-anchor="middle">2</text><rect x="170" y="24" width="9" height="86" fill="#ff8a8a"/><path d="M179,20 v94" stroke="#d00" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/><text x="180" y="16" font-size="15" text-anchor="middle" fill="#d00">✂️ 빨간 부분을 잘라요</text><path d="M164,67 H138 M147,59 L137,67 L147,75" fill="none" stroke="#d00" stroke-width="3"/><text x="150" y="132" font-size="15" text-anchor="middle">1번 위에 겹쳐 붙이기</text></g></svg></div>
-      <ol class="how">
-        <li>색칠을 다 한 뒤, 붙이기 직전에 잘라요.</li>
-        <li><b>왼쪽·위쪽 여백만</b> 회색 선을 따라 잘라요. 첫 줄의 위쪽과 첫 칸의 왼쪽은 안 잘라도 돼요.</li>
-        <li>1번부터 왼쪽→오른쪽, 위→아래 순서로, 앞 종이의 여백 위에 <b>겹쳐서</b> 붙여요.</li>
-        <li>아래 번호·이름은 가려지니 뒷면에도 번호를 적어요.</li>
-      </ol>
-    </div>
     <div class="card"><h2>④ 인쇄</h2>
       <label>이름 목록 (한 줄에 한 명, 비워 두면 빈칸)</label><textarea id="names" rows="3" placeholder="김하늘&#10;이바다"></textarea>
       <label>일부만 다시 뽑기 (예: 3, 7-9 · 비우면 전체)</label><input type="text" id="only">
@@ -153,7 +169,11 @@ label{display:block;font-size:14px;color:var(--sub);margin:8px 0 3px}
         <div class="chips" id="views"></div>
         <label class="check" style="margin:0"><input type="checkbox" id="grid" checked> 나누는 선 보기</label>
       </div>
+      <button type="button" id="howBtn">✂️ 붙이는 방법 보기</button>
       <div id="stage"></div>
+    </div>
+    <div class="card"><h2>🎄 우리 반 색칠 예시 (누르면 크게)</h2>
+      <button type="button" id="vintageBtn"><img src="vintage.jpg" alt="따뜻한 빈티지 색으로 칠한 크리스마스 협동화 예시"></button>
     </div>
     <div class="card"><h2>완성 그림 예시 (누르면 크게)</h2><div id="thumbs"></div></div>
   </div>
@@ -162,6 +182,37 @@ label{display:block;font-size:14px;color:var(--sub);margin:8px 0 3px}
   <h2>🎨 화면 색 고르기</h2>
   <div class="themes" id="uiThemes"></div>
   <button type="button" class="minor" id="closeSettings">닫기</button>
+</dialog>
+<dialog id="howDlg">
+  <h2>✂️ 붙이는 방법</h2>
+  <div class="chips" style="justify-content:center;margin-bottom:8px">
+    <button type="button" id="tabCut" aria-pressed="true">✂️ 자르고 붙이기</button>
+    <button type="button" id="tabDone">🧩 다 붙이면?</button>
+  </div>
+  <div id="donePane" hidden>
+    <div class="chips" style="justify-content:center">
+      <button type="button" id="srcVintage">🎄 빈티지 예시</button>
+      <button type="button" id="srcNow">지금 고른 그림</button>
+      <button type="button" id="replay">🔁 다시 보기</button>
+    </div>
+    <div id="puzzle"></div>
+    <p id="doneMsg">한 장씩 붙어요…</p>
+  </div>
+  <div id="cutPane">
+      <svg class="howpic anim" viewBox="20 0 290 150" role="img" aria-label="2번 종이의 왼쪽 여백을 가위로 자르고 1번 종이 위에 겹쳐 붙이는 움직이는 그림"><g font-family="Jua, Malgun Gothic, sans-serif" fill="#222"><rect x="40" y="26" width="120" height="86" fill="#fff" stroke="#555" stroke-width="1.5"/><rect x="49" y="32" width="104" height="72" fill="#fdf0d5" stroke="#999"/><path d="M153,38 a22,22 0 0 0 0,44Z" fill="#ffd23f" stroke="#222" stroke-width="1.6"/><circle cx="145" cy="54" r="2.6"/><path d="M143,67 q4,5 10,5" fill="none" stroke="#222" stroke-width="1.8"/><text x="90" y="76" font-size="22" text-anchor="middle">1</text><g class="a-sheet"><rect x="181" y="26" width="111" height="86" fill="#fff" stroke="#555" stroke-width="1.5"/><rect x="181" y="32" width="104" height="72" fill="#fdf0d5" stroke="#999"/><path d="M181,38 a22,22 0 0 1 0,44Z" fill="#ffd23f" stroke="#222" stroke-width="1.6"/><circle cx="189" cy="54" r="2.6"/><path d="M181,72 q6,0 10,-5" fill="none" stroke="#222" stroke-width="1.8"/><text x="240" y="76" font-size="22" text-anchor="middle">2</text></g><g class="a-waste"><rect x="172" y="26" width="9" height="86" fill="#ff8a8a" stroke="#d00" stroke-width=".8"/></g><path class="a-line" d="M181,22 V118" stroke="#d00" stroke-width="2.2" stroke-dasharray="6 4" fill="none"/><g class="a-scissors"><text x="181" y="22" font-size="24" text-anchor="middle" transform="rotate(90 181 14)">✂️</text></g><g font-size="17" text-anchor="middle"><text class="c1" x="166" y="140" fill="#d00">① 빨간 부분을 싹둑!</text><text class="c2" x="166" y="140">② 1번 위로 겹쳐요</text><text class="c3" x="166" y="140" fill="#1a7f4b">③ 착! 그림이 이어졌어요 🎉</text></g></g></svg>
+      <div id="howpic" hidden><svg class="howpic" viewBox="0 0 300 140" role="img" aria-label="2번 종이의 왼쪽 여백을 잘라 1번 종이 위에 겹쳐 붙이는 그림"><g font-family="Jua, Malgun Gothic, sans-serif" fill="#222"><rect x="8" y="24" width="120" height="86" fill="#fff" stroke="#555" stroke-width="1.5"/><rect x="17" y="32" width="104" height="65" fill="#fdf0d5" stroke="#999"/><text x="69" y="72" font-size="20" text-anchor="middle">1</text><rect x="170" y="24" width="120" height="86" fill="#fff" stroke="#555" stroke-width="1.5"/><rect x="179" y="32" width="104" height="65" fill="#fdf0d5" stroke="#999"/><text x="231" y="72" font-size="20" text-anchor="middle">2</text><rect x="170" y="24" width="9" height="86" fill="#ff8a8a"/><path d="M179,20 v94" stroke="#d00" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/><text x="180" y="16" font-size="15" text-anchor="middle" fill="#d00">✂️ 빨간 부분을 잘라요</text><path d="M164,67 H138 M147,59 L137,67 L147,75" fill="none" stroke="#d00" stroke-width="3"/><text x="150" y="132" font-size="15" text-anchor="middle">1번 위에 겹쳐 붙이기</text></g></svg></div>
+      <ol class="how">
+        <li>색칠을 다 한 뒤, 붙이기 직전에 잘라요.</li>
+        <li><b>왼쪽·위쪽 여백만</b> 회색 선을 따라 잘라요. 첫 줄의 위쪽과 첫 칸의 왼쪽은 안 잘라도 돼요.</li>
+        <li>1번부터 왼쪽→오른쪽, 위→아래 순서로, 앞 종이의 여백 위에 <b>겹쳐서</b> 붙여요.</li>
+        <li>아래 번호·이름은 가려지니 뒷면에도 번호를 적어요.</li>
+      </ol>
+  </div>
+  <button type="button" class="minor" id="closeHow" style="margin-top:12px">닫기</button>
+</dialog>
+<dialog id="bigDlg">
+  <img src="vintage.jpg" alt="따뜻한 빈티지 색칠 예시 크게 보기">
+  <button type="button" class="minor" id="closeBig">닫기</button>
 </dialog>
 <div id="print"></div>
 <style id="page"></style>
