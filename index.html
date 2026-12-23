@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모두의 협동화</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8ef;--card:#fff;--ink:#3b2f4a;--sub:#7d7290;--point:#ff6b6b;--point2:#4d9de0;--line:#eadfce}
+:root[data-theme="spring"]{--bg:#FBF8CC;--glow:#FDE4CF;--glow2:#CFBAF0;--ink:#3D2B63;--sub:#675780;--point2:#7B5BB8;--card:#FFFBF2;--line:#F2CDB0;--point:#B03A55}
+:root[data-theme="summer"]{--bg:#FAEB95;--glow:#FFF3BF;--glow2:#90DCCA;--ink:#3B2420;--sub:#66473A;--point2:#E65747;--card:#FFFDF2;--line:#F5C46B;--point:#B0362A}
+:root[data-theme="forest"]{--bg:#DCEFC4;--glow:#E9F6D9;--glow2:#64B37C;--ink:#14301B;--sub:#3C5A43;--point2:#457A4C;--card:#FBFEF6;--line:#93D486;--point:#457A4C}
+:root[data-theme="sea"]{--bg:#F0EFE0;--glow:#E2F1F1;--glow2:#A9C6E6;--ink:#16223F;--sub:#47546F;--point2:#4688BD;--card:#FFFEF8;--line:#83D7EA;--point:#304B8E}
+:root[data-theme="sunset"]{--bg:#FFE9A9;--glow:#FFF3CF;--glow2:#73A5CA;--ink:#35200F;--sub:#63461F;--point2:#C85A0A;--card:#FFFCF1;--line:#FFCB56;--point:#A44A00}
+:root[data-theme="ocean"]{--bg:#F6E7BC;--glow:#FBF1D3;--glow2:#0992C2;--ink:#06153A;--sub:#35456B;--point2:#0992C2;--card:#FFFCF0;--line:#0AC4E0;--point:#0B2D72}
+*{box-sizing:border-box}
+:root[data-theme] body{background-image:radial-gradient(circle at 10% 0,var(--glow) 0,transparent 40%),radial-gradient(circle at 100% 20%,color-mix(in srgb,var(--glow2) 55%,transparent) 0,transparent 35%)}
+#gear{margin-left:auto}
+dialog{border:2px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);padding:18px;width:min(380px,92vw)}
+dialog::backdrop{background:#0006}
+.themes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.themes span{display:flex;height:26px;border-radius:8px;overflow:hidden;margin-bottom:6px}.themes i{flex:1}
+.themes button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:var(--point2);box-shadow:0 0 0 2px var(--point2)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Jua","Malgun Gothic",sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:14px 20px}
+header a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-size:26px}
+header img{width:38px;height:38px}
+header span{color:var(--sub);font-size:15px}
+main{display:grid;grid-template-columns:360px 1fr;gap:18px;padding:0 20px 30px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:14px}
+h2{font-size:17px;font-weight:400;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 11px;cursor:pointer}
+button:hover{border-color:var(--point2)}
+button[aria-pressed=true]{background:var(--point2);border-color:var(--point2);color:#fff}
+select,input[type=text],input[type=number],textarea{width:100%;border:2px solid var(--line);border-radius:10px;padding:6px 8px;background:#fff}
+label{display:block;font-size:14px;color:var(--sub);margin:8px 0 3px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.check{display:flex;align-items:center;gap:8px;color:var(--ink);margin-top:8px}
+.info{font-size:14px;color:var(--sub);margin:8px 0 0;line-height:1.5}
+.print{width:100%;background:var(--point);border-color:var(--point);color:#fff;font-size:20px;padding:12px;margin-bottom:8px}
+.print:hover{filter:brightness(1.05);border-color:var(--point)}
+.minor{width:100%;margin-bottom:6px}
+#stage{display:flex;justify-content:center;background:repeating-conic-gradient(#f3eadb 0 25%,#fbf4e8 0 50%) 0/28px 28px;border-radius:14px;padding:14px}
+#stage svg{width:100%;height:auto;max-height:72vh;background:#fff;box-shadow:0 6px 24px #0002}
+#thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+#thumbs button{padding:6px}
+#thumbs svg{width:100%;height:auto;display:block;border-radius:6px}
+#print{display:none}
+@media print{
+  dialog{display:none}
+  body{background:#fff}
+  header,main{display:none}
+  #print{display:block}
+  .sheet{position:relative;overflow:hidden;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet:last-child{break-after:auto}
+  .sheet .tile{position:absolute;left:8mm;top:6mm;outline:.3mm solid #999}
+  .sheet .tag{position:absolute;left:8mm;bottom:2mm;font-size:13pt;line-height:7mm}
+  .sheet .tag b{font-size:17pt;font-weight:400;margin-right:6mm}
+  .sheet .tag small{font-size:8pt;color:#777;margin-left:6mm}
+  .sheet h3{text-align:center;font-weight:400;font-size:17pt;margin:0;padding:8mm 0 4mm}
+  .sheet .guide{display:block;margin:0 auto}
+  .sheet p{text-align:center;font-size:10pt;margin:4mm 8mm}
+}
+</style>
+</head>
+<body>
+<header>
+  <a href="./" id="home"><img src="favicon.svg" alt="">모두의 협동화</a>
+  <span>한 장씩 색칠하고, 붙이면 하나!</span>
+  <button type="button" id="gear">⚙️ 설정</button>
+</header>
+<main>
+  <div>
+    <div class="card"><h2>① 주제</h2><div class="chips" id="themes"></div></div>
+    <div class="card"><h2>② 난이도</h2><div class="chips" id="levels"></div>
+      <label>글자 (지우면 그림만)</label><input type="text" id="title" maxlength="24">
+      <label>아래 작은 글자 (학교·반 이름도 좋아요)</label><input type="text" id="sub" maxlength="24">
+      <button class="minor" id="shuffle" style="margin-top:10px">🔀 그림 배치 바꾸기</button>
+    </div>
+    <div class="card"><h2>③ 종이와 나누기</h2>
+      <div class="row"><div><label>종이 크기</label><select id="paper"></select></div>
+      <div><label>종이 방향</label><select id="orient"><option value="l">가로</option><option value="p">세로</option></select></div></div>
+      <label>우리 반 인원 → 알맞게 나누기</label>
+      <div class="row"><input type="number" id="people" min="2" max="60" value="20"><button id="auto">자동으로 나누기</button></div>
+      <div class="row"><div><label>가로 칸 수</label><input type="number" id="cols" min="1" max="10"></div>
+      <div><label>세로 줄 수</label><input type="number" id="rows" min="1" max="10"></div></div>
+      <p class="info" id="info"></p>
+    </div>
+    <div class="card"><h2>④ 인쇄</h2>
+      <label>이름 목록 (한 줄에 한 명, 비워 두면 빈칸)</label><textarea id="names" rows="3" placeholder="김하늘&#10;이바다"></textarea>
+      <label>일부만 다시 뽑기 (예: 3, 7-9 · 비우면 전체)</label><input type="text" id="only">
+      <label class="check"><input type="checkbox" id="guide" checked> 붙이는 순서 안내도 넣기</label>
+      <label class="check"><input type="checkbox" id="sample"> 색칠 예시 한 장 넣기 (컬러 프린터)</label>
+      <button class="print" id="printBtn" style="margin-top:12px">🖨️ 인쇄하기</button>
+      <button class="minor" id="printColor">🎨 완성 그림만 인쇄</button>
+      <button class="minor" id="save">💾 완성 그림 저장 (PNG)</button>
+      <p class="info">인쇄 창에서 <b>배율 100%(실제 크기)</b>, 여백 <b>없음</b>을 고르세요. PDF로 저장할 수도 있어요.</p>
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <div class="chips" style="justify-content:space-between;margin-bottom:10px">
+        <div class="chips" id="views"></div>
+        <label class="check" style="margin:0"><input type="checkbox" id="grid" checked> 나누는 선 보기</label>
+      </div>
+      <div id="stage"></div>
+    </div>
+    <div class="card"><h2>완성 그림 예시 (누르면 크게)</h2><div id="thumbs"></div></div>
+  </div>
+</main>
+<dialog id="settings">
+  <h2>🎨 화면 색 고르기</h2>
+  <div class="themes" id="uiThemes"></div>
+  <button type="button" class="minor" id="closeSettings">닫기</button>
+</dialog>
+<div id="print"></div>
+<style id="page"></style>
+<script src="art.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+(function () {
+  const { THEMES, PALETTES, LEVELS, build } = window.SCENE;
+  const $ = id => document.getElementById(id);
+  const PAPERS = { A4: [210, 297], B4: [257, 364], A3: [297, 420], B5: [182, 257], '8절': [272, 394] };
+  const KEY = 'coop-coloring-v2';
+  const state = Object.assign(
+    { theme: 'christmas', level: 2, paper: 'A4', orient: 'l', cols: 5, rows: 4, people: 20, view: 2, palette: 2, seed: 0, grid: true, guide: true, sample: false, names: '', only: '', title: null, sub: null, ui: '' },
+    (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })());
+  const theme = () => THEMES.find(t => t.id === state.theme) || THEMES[0];
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { } };
+  const clamp = (v, a, b, d) => Number.isFinite(+v) && v !== '' ? Math.max(a, Math.min(b, Math.round(+v))) : d;
+
+  // 종이 한 장에서 그림이 차지하는 크기: 좌우 8mm, 위 6mm, 아래 12mm(번호·이름) 여백
+  function size() {
+    let [pw, ph] = PAPERS[state.paper];
+    if (state.orient === 'l') [pw, ph] = [ph, pw];
+    const tw = pw - 16, th = ph - 18;
+    return { pw, ph, tw, th, w: tw * state.cols, h: th * state.rows };
+  }
+  function scene(color, palette) {
+    const s = size();
+    return build({ theme: state.theme, level: state.level, aspect: s.w / s.h, heightMm: s.h, color, palette, title: state.title ?? theme().title, sub: state.sub ?? theme().sub, seed: state.seed });
+  }
+  const svg = (a, extra = '', attrs = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${a.W} ${a.H}" ${attrs}>${a.body}${extra}</svg>`;
+
+  function gridLines(a) {
+    let g = '';
+    const cw = a.W / state.cols, ch = a.H / state.rows, r = Math.min(26, ch * .12);
+    for (let y = 0; y < state.rows; y++) for (let x = 0; x < state.cols; x++) {
+      g += `<rect x="${x * cw}" y="${y * ch}" width="${cw}" height="${ch}" fill="none" stroke="#e5383b" stroke-width="2.5" stroke-dasharray="10 8"/>` +
+        `<circle cx="${x * cw + r + 6}" cy="${y * ch + r + 6}" r="${r}" fill="#e5383b"/>` +
+        `<text x="${x * cw + r + 6}" y="${y * ch + r + 6 + r * .4}" font-size="${r * 1.15}" font-family="Arial" font-weight="bold" fill="#fff" text-anchor="middle">${y * state.cols + x + 1}</text>`;
+    }
+    return g;
+  }
+
+  function chips(box, items, current, pick) {
+    box.innerHTML = '';
+    items.forEach(([value, label]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = label;
+      b.setAttribute('aria-pressed', value === current);
+      b.onclick = () => pick(value);
+      box.appendChild(b);
+    });
+  }
+
+  // 마니또 나눔 앱과 같은 색 테마
+  const UI = [['', '기본', ['#fff8ef', '#ff6b6b', '#4d9de0', '#eadfce']], ['spring', '봄소풍', ['#FBF8CC', '#FDE4CF', '#FFCFD2', '#CFBAF0']], ['summer', '여름 과일', ['#E65747', '#F5C46B', '#FAEB95', '#90DCCA']], ['forest', '초록 숲', ['#457A4C', '#64B37C', '#93D486', '#DCEFC4']], ['sea', '시원한 바다', ['#F0EFE0', '#83D7EA', '#4688BD', '#304B8E']], ['sunset', '노을 주황', ['#FF933E', '#FFCB56', '#FFE9A9', '#73A5CA']], ['ocean', '깊은 바다', ['#0B2D72', '#0992C2', '#0AC4E0', '#F6E7BC']]];
+  function applyUi() {
+    if (!UI.some(t => t[0] === state.ui)) state.ui = '';
+    if (state.ui) document.documentElement.dataset.theme = state.ui;
+    else delete document.documentElement.dataset.theme;
+    $('uiThemes').innerHTML = '';
+    UI.forEach(([key, label, colors]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('aria-pressed', key === state.ui);
+      b.innerHTML = `<span>${colors.map(c => `<i style="background:${c}"></i>`).join('')}</span>${label}`;
+      b.onclick = () => { state.ui = key; applyUi(); save(); };
+      $('uiThemes').appendChild(b);
+    });
+  }
+
+  function render() {
+    state.cols = clamp(state.cols, 1, 10, 5); state.rows = clamp(state.rows, 1, 10, 4);
+    chips($('themes'), THEMES.map(t => [t.id, `${t.emoji} ${t.name}`]), state.theme, v => { state.theme = v; state.title = state.sub = null; state.seed = 0; render(); });
+    chips($('levels'), Object.entries(LEVELS).map(([k, l]) => [+k, l.name]), state.level, v => { state.level = v; render(); });
+    chips($('views'), [[-1, '✏️ 색칠 도안'], ...PALETTES.map((p, i) => [i, p.name])], state.view, v => { state.view = v; if (v >= 0) state.palette = v; render(); });
+    $('title').value = state.title ?? theme().title;
+    $('sub').value = state.sub ?? theme().sub;
+    ['paper', 'orient', 'people', 'cols', 'rows', 'names', 'only'].forEach(k => { $(k).value = state[k]; });
+    ['grid', 'guide', 'sample'].forEach(k => { $(k).checked = state[k]; });
+    preview();
+  }
+
+  function preview() {
+    const s = size(), n = state.cols * state.rows;
+    const a = scene(state.view >= 0, state.palette);
+    $('stage').innerHTML = svg(a, state.grid ? gridLines(a) : '');
+    $('thumbs').innerHTML = '';
+    PALETTES.forEach((p, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('aria-pressed', state.view === i);
+      b.innerHTML = svg(scene(true, i)) + p.name;
+      b.onclick = () => { state.view = state.palette = i; render(); $('stage').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+      $('thumbs').appendChild(b);
+    });
+    const diff = n - state.people;
+    $('info').textContent = `${state.paper} ${n}장 · 완성 크기 약 ${Math.round(s.w / 10)} × ${Math.round(s.h / 10)}cm` +
+      (diff > 0 ? ` · ${diff}장이 남아요 (빨리 끝낸 아이에게)` : diff < 0 ? ` · ${-diff}명이 모자라요 (짝 활동 추천)` : ' · 한 명에 한 장!');
+    save();
+  }
+
+  // 인원에 맞는 칸·줄: 완성 그림이 가로로 1.6배 안팎이 되도록
+  function autoSplit() {
+    const s = size(), people = state.people = clamp($('people').value, 2, 60, 20);
+    let best = null;
+    for (let c = 1; c <= 10; c++) for (let r = 1; r <= 10; r++) {
+      const n = c * r;
+      if (n > people + 3) continue;
+      const score = Math.abs(Math.log((c * s.tw) / (r * s.th) / 1.6)) + Math.abs(n - people) * .25;
+      if (!best || score < best.score) best = { c, r, score };
+    }
+    state.cols = best.c; state.rows = best.r;
+    render();
+  }
+
+  function selected(n) {
+    const t = state.only.trim();
+    if (!t) return Array.from({ length: n }, (_, i) => i + 1);
+    const set = new Set();
+    t.split(/[,\s]+/).forEach(part => {
+      const m = part.match(/^(\d+)(?:[-~](\d+))?$/);
+      if (m) for (let i = +m[1]; i <= +(m[2] || m[1]) && i <= n; i++) if (i >= 1) set.add(i);
+    });
+    return [...set].sort((a, b) => a - b);
+  }
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+  function fullPage(a, s, title, note) {
+    const k = Math.min((s.pw - 20) / a.W, (s.ph - 40) / a.H);
+    return `<h3>${title}</h3>` + svg(a, note.grid ? gridLines(a) : '', `class="guide" width="${a.W * k}mm" height="${a.H * k}mm"`) + `<p>${note.text}</p>`;
+  }
+
+  function doPrint(colorOnly) {
+    const s = size(), n = state.cols * state.rows, pages = [];
+    const name = `${theme().name} 협동화`;
+    if (colorOnly) {
+      pages.push(fullPage(scene(true, state.palette), s, `${name} · 완성 예시`, { text: PALETTES[state.palette].name }));
+    } else {
+      const list = selected(n);
+      if (!list.length) { alert(`1부터 ${n} 사이의 번호를 적어 주세요.`); return; }
+      if (state.guide && !state.only.trim()) pages.push(fullPage(scene(false), s, `${name} · 붙이는 순서`, { grid: true, text: `① 색칠 ② 회색 선을 따라 여백 자르기 (자르기 전에 뒷면에 번호 쓰기) ③ 번호 순서대로 붙이기 · 완성 약 ${Math.round(s.w / 10)} × ${Math.round(s.h / 10)}cm` }));
+      if (state.sample) pages.push(fullPage(scene(true, state.palette), s, `${name} · 색칠 예시`, { text: '색은 자유롭게! 여러 장에 걸친 하늘·땅 색만 미리 정해요.' }));
+      const a = scene(false), names = state.names.split('\n').map(x => x.trim()).filter(Boolean);
+      const cw = a.W / state.cols, ch = a.H / state.rows;
+      list.forEach(i => {
+        const x = (i - 1) % state.cols, y = Math.floor((i - 1) / state.cols);
+        pages.push(`<svg class="tile" xmlns="http://www.w3.org/2000/svg" viewBox="${x * cw} ${y * ch} ${cw} ${ch}" width="${s.tw}mm" height="${s.th}mm" preserveAspectRatio="none">${a.body}</svg>` +
+          `<div class="tag"><b>${i}번</b> 이름: ${names[i - 1] ? esc(names[i - 1]) : '______________'} <small>(${y + 1}줄 ${x + 1}칸)</small></div>`);
+      });
+    }
+    $('page').textContent = `@page{size:${s.pw}mm ${s.ph}mm;margin:0}@media print{html,body{margin:0}.sheet{width:${s.pw}mm;height:${s.ph - .3}mm}}`;
+    $('print').innerHTML = pages.map(p => `<section class="sheet">${p}</section>`).join('');
+    document.fonts.ready.then(() => window.print());
+  }
+
+  function savePng() {
+    const a = scene(true, state.palette), k = 2000 / Math.max(a.W, a.H);
+    const url = URL.createObjectURL(new Blob([svg(a, '', `width="${a.W * k}" height="${a.H * k}"`)], { type: 'image/svg+xml' }));
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = img.width; c.height = img.height;
+      c.getContext('2d').drawImage(img, 0, 0);
+      URL.revokeObjectURL(url);
+      const link = document.createElement('a');
+      link.download = `${theme().name}_협동화_완성.png`;
+      link.href = c.toDataURL('image/png');
+      link.click();
+    };
+    img.src = url;
+  }
+
+  $('paper').innerHTML = Object.keys(PAPERS).map(p => `<option>${p}</option>`).join('');
+  ['paper', 'orient'].forEach(k => $(k).onchange = e => { state[k] = e.target.value; render(); });
+  ['cols', 'rows'].forEach(k => $(k).onchange = e => { state[k] = clamp(e.target.value, 1, 10, state[k]); render(); });
+  $('people').onchange = e => { state.people = clamp(e.target.value, 2, 60, 20); render(); };
+  ['title', 'sub'].forEach(k => $(k).onchange = e => { state[k] = e.target.value; preview(); });
+  ['names', 'only'].forEach(k => $(k).oninput = e => { state[k] = e.target.value; save(); });
+  ['grid', 'guide', 'sample'].forEach(k => $(k).onchange = e => { state[k] = e.target.checked; preview(); });
+  $('auto').onclick = autoSplit;
+  $('shuffle').onclick = () => { state.seed = (state.seed + 1) % 50; preview(); };
+  $('printBtn').onclick = () => doPrint(false);
+  $('printColor').onclick = () => doPrint(true);
+  $('save').onclick = savePng;
+  $('home').onclick = e => { e.preventDefault(); state.theme = 'christmas'; state.view = state.palette = 2; state.title = state.sub = null; state.seed = 0; render(); window.scrollTo(0, 0); };
+
+  window.APP = { state, render, scene, svg, doPrint };   // 점검용
+  $('gear').onclick = () => $('settings').showModal();
+  $('closeSettings').onclick = () => $('settings').close();
+  $('settings').onclick = e => { if (e.target === $('settings')) $('settings').close(); };
+  applyUi();
+  render();
+  document.fonts.ready.then(preview);
+})();
