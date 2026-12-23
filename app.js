@@ -22,7 +22,9 @@
   function scene(color, palette) {
     const s = size();
     if (mine()) return UPLOAD.scene({ aspect: s.w / s.h, line: !color && state.upMode !== 'orig', level: state.upLevel || 2, fill: state.upFill });
-    return build({ theme: state.theme, level: state.level, aspect: s.w / s.h, heightMm: s.h, color, palette, title: state.title ?? theme().title, sub: state.sub ?? theme().sub, seed: state.seed });
+    const a = build({ theme: state.theme, level: state.level, aspect: s.w / s.h, heightMm: s.h, color, palette, title: state.title ?? theme().title, sub: state.sub ?? theme().sub, seed: state.seed });
+    if (!color && state.zen) a.body = ZEN.apply(a.body, a.W, a.H, a.H / s.h, state.zen);
+    return a;
   }
   const svg = (a, extra = '', attrs = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${a.W} ${a.H}" ${attrs}>${a.body}${extra}</svg>`;
 
@@ -73,6 +75,8 @@
     ['title', 'sub', 'shuffle'].forEach(k => { $(k).disabled = mine(); });
     $('thumbs').closest('.card').hidden = mine();
     chips($('views'), mine() ? [[-1, '✏️ 인쇄될 도안'], [state.palette, '🖼️ 원본 보기']] : [[-1, '✏️ 색칠 도안'], ...PALETTES.map((p, i) => [i, p.name])], state.view, v => { state.view = v; if (v >= 0) state.palette = v; render(); });
+    chips($('zens'), [[0, '없음'], [1, '숭덩숭덩'], [2, '쉬움'], [3, '보통'], [4, '어려움']], state.zen || 0, v => { state.zen = v; if (v) state.view = -1; render(); });
+    $('zenBox').hidden = mine();
     $('title').value = state.title ?? theme().title;
     $('sub').value = state.sub ?? theme().sub;
     ['paper', 'orient', 'people', 'cols', 'rows', 'names', 'only'].forEach(k => { $(k).value = state[k]; });

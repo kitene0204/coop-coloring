@@ -7,7 +7,7 @@
     vintage: [['#9b2226', '#f2e3c6'], ['#005f73', '#f2e3c6'], ['#ee9b00', '#fff8e7'], ['#557a2f', '#f2e3c6']],
     pastel: [['#ffc9c9', '#fff'], ['#ffe8a3', '#fff'], ['#c7ecc0', '#fff'], ['#bfdcff', '#fff'], ['#e3ccf5', '#fff']],
   };
-  const DEFAULT = { text: 'MERRY [X-]MAS [and] HAPPY NEW YEAR', shape: 'rect', color: 'none', font: 'Black Han Sans', per: '1', orient: 'p', holes: false };
+  const DEFAULT = { text: 'MERRY [X-]MAS [and] HAPPY NEW YEAR', shape: 'rect', color: 'none', font: 'Black Han Sans', per: '1', orient: 'p', holes: false, zen: '0', cut: 'cut', bg: 'on' };
   let state = { ...DEFAULT };
   try { Object.assign(state, JSON.parse(localStorage.getItem(KEY))); } catch { }
 
@@ -31,7 +31,8 @@
       flag: { d: `M2,2H${w - 2}L${w / 2},${h - 2}Z`, box: [w * .2, h * .08, w * .6, h * .46] },
       tail: { d: `M2,2H${w - 2}V${h - 2}L${w / 2},${h * .8}L2,${h - 2}Z`, box: [w * .1, h * .12, w * .8, h * .6] },
     };
-    const { d, box: [bx, by, bw, bh] } = shapes[state.shape];
+    const full = state.cut === 'full', off = state.bg === 'off';
+    const { d, box: [bx, by, bw, bh] } = full ? { d: `M0,0H${w}V${h}H0Z`, box: [w * .06, h * .06, w * .88, h * .88] } : shapes[state.shape];
     // 글자의 실제 윤곽을 재서 칸에 꼭 맞게 키운다
     ctx.font = `100px "${state.font}", "Malgun Gothic"`;
     const m = ctx.measureText(token);
@@ -41,11 +42,15 @@
     const y = by + bh / 2 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2 * k;
     const esc = token.replace(/&/g, '&amp;').replace(/</g, '&lt;');
     const plain = state.color === 'none';
+    const zen = plain && +state.zen ? ZEN.one(i, +state.zen) : null;
     // 선을 두 배로 긋고 그 위를 채우면 글꼴 안쪽의 겹친 선이 보이지 않는다
-    const glyph = `<text x="${x}" y="${y}" font-size="${100 * k}" font-family="'${state.font}','Malgun Gothic'" fill="${plain ? '#fff' : fg}" stroke="#111" stroke-width="${plain ? 3.6 : 2.4}" stroke-linejoin="round" paint-order="stroke">${esc}</text>`;
+    const glyph = `<text x="${x}" y="${y}" font-size="${100 * k}" font-family="'${state.font}','Malgun Gothic'" fill="${zen ? `url(#${zen.id})` : plain ? '#fff' : off ? (bg.startsWith('#fdf') ? fg : bg) : fg}" stroke="#111" stroke-width="${plain ? 3.6 : 2.4}" stroke-linejoin="round" paint-order="stroke">${esc}</text>`;
     const holes = state.holes ? [w * .09, w * .91].map(cx => `<circle cx="${cx}" cy="8" r="3" fill="#fff" stroke="#111" stroke-width=".6"/>`).join('') : '';
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}mm" height="${h}mm">` +
-      `<path d="${d}" fill="${bg}" stroke="#111" stroke-width="1" stroke-linejoin="round"/>${glyph}${holes}</svg>`;
+      (zen ? zen.def : '') +
+      // 오려 낼 때는 배경이 없어도 자르는 선(점선)은 남긴다. 통째로 쓸 때는 선을 긋지 않는다
+      `<path d="${d}" fill="${off ? '#fff' : bg}" stroke="${full ? 'none' : off ? '#999' : '#111'}" stroke-width="${off ? .7 : 1}" ${off ? 'stroke-dasharray="4 3"' : ''} stroke-linejoin="round"/>` +
+      (off && !full ? '<text x="6" y="12" font-size="8" fill="#999">✂</text>' : '') + `${glyph}${holes}</svg>`;
   }
 
   // 걸어 놓은 모습: 낱말이 끊기지 않게 줄을 나누고, 늘어진 끈을 따라 건다
@@ -84,6 +89,8 @@
   }
 
   function render() {
+    $('zen').disabled = state.color !== 'none';
+    $('shape').disabled = state.cut === 'full';
     const list = tokens(), per = +state.per;
     $('hung').innerHTML = $('bigHung').innerHTML = list.length ? hung() : '';
     $('preview').innerHTML = list.map(flag).join('');
@@ -104,7 +111,7 @@
     $('print').innerHTML = pages.map(p => `<section class="sheet">${p}</section>`).join('');
   }
 
-  ['text', 'shape', 'color', 'font', 'orient', 'per', 'holes'].forEach(k => {
+  ['text', 'shape', 'color', 'font', 'orient', 'per', 'holes', 'zen', 'cut', 'bg'].forEach(k => {
     const el = $(k), prop = el.type === 'checkbox' ? 'checked' : 'value';
     el[prop] = state[k];
     el.addEventListener('input', () => { state[k] = el[prop]; update(); });

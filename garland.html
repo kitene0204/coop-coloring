@@ -116,8 +116,11 @@ dialog{width:97vw;max-width:97vw;max-height:96vh;border:0;border-radius:18px;pad
     <label for="text">글자를 적으세요 <small>— 한 장에 한 글자. [ ] 로 묶으면 한 장에 같이 나와요</small></label>
     <textarea id="text" rows="2"></textarea>
     <div class="row">
+      <label>자르기 <select id="cut"><option value="cut">모양대로 오리기</option><option value="full">A4 통째로 (안 잘라요)</option></select></label>
+      <label>배경 <select id="bg"><option value="on">테두리·바탕 있음</option><option value="off">없음 (글자만)</option></select></label>
       <label>모양 <select id="shape"><option value="rect">네모</option><option value="flag">삼각 깃발</option><option value="tail">제비꼬리</option></select></label>
       <label>색 <select id="color"><option value="none">색칠용 (흰색)</option><option value="xmas">크리스마스</option><option value="vintage">따뜻한 빈티지</option><option value="pastel">파스텔</option></select></label>
+      <label>젠탱글 <select id="zen"><option value="0">없음</option><option value="1">숭덩숭덩</option><option value="2">쉬움</option><option value="3">보통</option><option value="4">어려움</option></select></label>
       <label>글꼴 <button type="button" id="fprev">◀</button> <select id="font"><optgroup label="제목용"><option value="Black Han Sans">검은고딕</option><option value="yg-jalnan">여기어때 잘난체</option><option value="SBAggroB">어그로체</option><option value="GongGothicMedium">이사만루</option><option value="Cafe24Ohsquare">카페24 아네모네</option><option value="ONE-Mobile-POP">원스토어 모바일POP</option></optgroup><optgroup label="귀여운"><option value="BMJUA">배민 주아</option><option value="CookieRun">쿠키런</option><option value="MaplestoryOTFBold">메이플스토리</option><option value="BMHANNAPro">배민 한나 Pro</option><option value="Binggrae">빙그레체</option><option value="Cafe24Ssurround">카페24 써라운드</option><option value="Katuri">엄마까투리</option><option value="HS-Regular">HS산토끼</option></optgroup><optgroup label="둥근"><option value="NanumSquareRound">나눔스퀘어라운드</option><option value="TmoneyRoundWindExtraBold">티머니 둥근바람</option><option value="KorailRoundGothicBold">코레일 둥근고딕</option><option value="IM_Hyemin-Bold">IM혜민체</option></optgroup><optgroup label="고딕"><option value="BMDOHYEON">배민 도현</option><option value="Heejoy">희조이</option><option value="KOTRAHOPE">코트라 희망체</option><option value="GmarketSansMedium">G마켓 산스</option><option value="SUIT-Regular">수트</option><option value="LINESeedKR-Bd">LINE Seed</option><option value="S-CoreDream-3Light">에스코어 드림</option><option value="NEXON Lv1 Gothic OTF">넥슨 Lv1 고딕</option><option value="SpoqaHanSansNeo-Regular">스포카 한 산스</option><option value="Pretendard">프리텐다드</option></optgroup><optgroup label="손글씨"><option value="OngleipParkDahyeon">온글잎 박다현</option><option value="OngleipEoyeonce">온글잎 의연</option><option value="OwnglyphYuntaeng">온글잎 윤탱</option><option value="MitmiFont">온글잎 밋미</option><option value="KyoboHand">교보 손글씨</option><option value="FlowerSalt">꽃소금</option><option value="Dovemayo-Medium">둘기마요</option><option value="Nanum Pen Script">나눔손글씨 펜</option></optgroup><optgroup label="명조"><option value="MaruBuri-Regular">마루 부리</option><option value="RIDIBatang">리디바탕</option><option value="Chosunilbo_myungjo">조선일보명조</option><option value="Nanum Myeongjo">나눔명조</option></optgroup><optgroup label="픽셀"><option value="Mona12">Mona12</option><option value="DungGeunMo">둥근모꼴</option><option value="NeoDunggeunmo">Neo둥근모</option><option value="Galmuri11">갈무리11</option></optgroup></select> <button type="button" id="fnext">▶</button></label>
       <label>종이 <select id="orient"><option value="p">A4 세로</option><option value="l">A4 가로</option></select></label>
       <label>크기 <select id="per"><option value="1">한 장에 1개</option><option value="2">한 장에 2개 (작게)</option></select></label>
@@ -131,6 +134,7 @@ dialog{width:97vw;max-width:97vw;max-height:96vh;border:0;border-radius:18px;pad
 </main>
 <dialog id="bigDlg"><div id="bigHung"></div><p>누르면 닫혀요</p></dialog>
 <div id="print"></div>
-<script src="garland.js?v=1798000254"></script>
+<script src="zentangle.js?v=1798000332"></script>
+<script src="garland.js?v=1798000332"></script>
 </body>
 </html>
