@@ -4,7 +4,7 @@
   const GOAL = '학습 목표: 분수의 나눗셈 방법을 설명할 수 있다\n활동 1: 생활 속 문제 살펴보기\n활동 2: 짝과 함께 해결 방법 찾기\n활동 3: 문제 만들어 풀어 보기';
   const MORNING = '☀️ 아침 활동\n📚 교과서 정리\n📤 제출하기\n✏️ 주제 글쓰기\n🥛 우유 마시기\n📝 문제 풀기\n🕊️ 자유 시간\n📖 책 읽기';
   const PROMISE = '친구와 사이좋게 지내요\n만나면 반갑게 인사해요\n교실에서는 걸어 다녀요\n내 자리는 스스로 정리해요\n친구의 말을 끝까지 들어요\n고운 말을 써요';
-  const DEFAULT = { mode: 'card', ptitle: '우리 반 약속', promises: PROMISE, cards: GOAL, per: '2', orient: 'p', deco: 'frame', font: 'BMDOHYEON' };
+  const DEFAULT = { mode: 'card', ptitle: '우리 반 약속', promises: PROMISE, cards: GOAL, per: '2', orient: 'p', deco: 'frame', font: 'Cafe24Ssurround' };
   let state = { ...DEFAULT };
   try { Object.assign(state, JSON.parse(localStorage.getItem(KEY))); } catch { }
   const COLORS = ['#f4a100', '#2f78c4', '#e0524a', '#2e9e5b', '#8a5cc2'];

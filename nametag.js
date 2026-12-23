@@ -1,7 +1,7 @@
 (function () {
   const $ = id => document.getElementById(id);
   const KEY = 'coop-nametag';   // 이름은 이 브라우저에만 저장한다
-  const DEFAULT = { names: '', w: '90', h: '40', orient: 'p', label: '', num: true, line: true, font: 'BMJUA', bg: 'white' };
+  const DEFAULT = { names: '', w: '90', h: '40', orient: 'p', label: '', num: true, line: true, font: 'MaplestoryOTFBold', bg: 'white' };
   let state = { ...DEFAULT };
   try { Object.assign(state, JSON.parse(localStorage.getItem(KEY))); } catch { }
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');

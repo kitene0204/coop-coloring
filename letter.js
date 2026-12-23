@@ -3,7 +3,7 @@
   const KEY = 'coop-letter';
   const DEFAULT = {
     kind: 'one', deco: 'flower', rule: 'line', copies: '1', title: '고마운 마음을 담아', mtitle: '마니또 미션 리스트',
-    missions: '발표할 때 크게 박수 치기\n먼저 반갑게 인사하기\n좋은 말 한마디 적어 주기\n작은 도움 몰래 주기\n칭찬할 점 3가지 편지로 쓰기', font: 'BMJUA',
+    missions: '발표할 때 크게 박수 치기\n먼저 반갑게 인사하기\n좋은 말 한마디 적어 주기\n작은 도움 몰래 주기\n칭찬할 점 3가지 편지로 쓰기', font: 'GmarketSansMedium',
   };
   let state = { ...DEFAULT };
   try { Object.assign(state, JSON.parse(localStorage.getItem(KEY))); } catch { }

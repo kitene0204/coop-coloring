@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>뚝딱 교실꾸미기</title>
-<meta name="description" content="협동화 도안과 글자 가랜드를 골라 바로 인쇄하는 교실 꾸미기 도구예요.">
+<meta name="description" content="협동화·가랜드·이름표·편지지·칠판 카드·학급 관리표를 골라 바로 인쇄하는 교실 꾸미기 도구예요.">
 <meta name="theme-color" content="#ff6b6b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="뚝딱 교실꾸미기">
 <meta property="og:title" content="뚝딱 교실꾸미기">
-<meta property="og:description" content="협동화 도안과 글자 가랜드를 골라 바로 인쇄하는 교실 꾸미기 도구예요.">
+<meta property="og:description" content="협동화·가랜드·이름표·편지지·칠판 카드·학급 관리표를 골라 바로 인쇄하는 교실 꾸미기 도구예요.">
 <meta property="og:url" content="https://kitene0204.github.io/coop-coloring/">
 <meta property="og:image" content="https://kitene0204.github.io/coop-coloring/og-image.png?v=1798000629">
 <meta property="og:image:width" content="1200">
@@ -33,14 +33,14 @@
 :root[data-theme="ocean"]{--bg:#F6E7BC;--glow:#FBF1D3;--glow2:#0992C2;--ink:#06153A;--sub:#35456B;--point2:#0992C2;--card:#FFFCF0;--line:#0AC4E0;--point:#0B2D72}
 *{box-sizing:border-box}
 :root[data-theme] body{background-image:radial-gradient(circle at 10% 0,var(--glow) 0,transparent 40%),radial-gradient(circle at 100% 20%,color-mix(in srgb,var(--glow2) 55%,transparent) 0,transparent 35%)}
-header a#toBoard,header a#toLetter,header a#toTag{font-size:16px;border:2px solid var(--point2);color:var(--point2);background:var(--card);border-radius:12px;padding:7px 12px}
+header a#toClass,header a#toBoard,header a#toLetter,header a#toTag{font-size:16px;border:2px solid var(--point2);color:var(--point2);background:var(--card);border-radius:12px;padding:7px 12px}
 header a#toGarland{margin-left:auto;font-size:16px;border:2px solid var(--point);color:var(--point);background:var(--card);border-radius:12px;padding:7px 12px}
 dialog{border:2px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);padding:18px;width:min(380px,92vw)}
 dialog::backdrop{background:#0006}
 .themes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
 .themes span{display:flex;height:26px;border-radius:8px;overflow:hidden;margin-bottom:6px}.themes i{flex:1}
 .themes button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:var(--point2);box-shadow:0 0 0 2px var(--point2)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Jua","Malgun Gothic",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"CookieRun","Malgun Gothic",sans-serif}
 header{flex-wrap:wrap;display:flex;align-items:center;gap:10px;padding:14px 20px}
 header a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-size:26px}
 header img{width:38px;height:38px}
@@ -128,15 +128,31 @@ label{display:block;font-size:14px;color:var(--sub);margin:8px 0 3px}
   .sheet p{text-align:center;font-size:10pt;margin:4mm 8mm}
 }
 </style>
+<style id="ui-font">
+@import url('https://cdn.jsdelivr.net/npm/@noonnu/maplestory-otf-bold@0.1.0/index.css');
+@import url('https://cdn.jsdelivr.net/npm/@noonnu/gmarket-sans-medium@0.1.0/index.css');
+@import url('https://cdn.jsdelivr.net/npm/@noonnu/cafe24-ssurround@0.1.0/index.css');
+@font-face { font-family: 'CookieRun'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/CookieRun-Regular.woff') format('woff'); font-weight: normal; font-display: swap; }
+@font-face { font-family: 'CookieRun'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.0/CookieRunOTF-Bold00.woff') format('woff'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'CookieRun'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.0/CookieRunOTF-Black00.woff') format('woff'); font-weight: 900; font-display: swap; }
+</style>
+<style id="ui-mix">
+@font-face{font-family:"SymFix";src:local("Malgun Gothic"),local("Segoe UI Symbol");unicode-range:U+2460-2473,U+25B6,U+25C0}
+body{font-family:"SymFix","GmarketSansMedium","Malgun Gothic",sans-serif}
+header a#home,header a.home{font-family:"SymFix","MaplestoryOTFBold","Malgun Gothic",sans-serif}
+h2,button,header a:not(#home):not(.home),.back{font-family:"SymFix","Cafe24Ssurround","Malgun Gothic",sans-serif}
+button.print,#howBtn{font-family:"SymFix","CookieRun","Malgun Gothic",sans-serif}
+</style>
 </head>
 <body>
 <header>
   <a href="./" id="home"><img src="favicon.svg" alt="">뚝딱 교실꾸미기</a>
-  <span>협동화 · 글자 가랜드 · 이름표 · 편지지 · 칠판 카드</span>
+  <span>협동화 · 글자 가랜드 · 이름표 · 편지지 · 칠판 · 학급 관리</span>
   <a id="toGarland" href="garland.html">🎀 글자 가랜드</a>
   <a id="toTag" href="nametag.html">🏷️ 사물함 이름표</a>
   <a id="toLetter" href="letter.html">💌 편지지</a>
   <a id="toBoard" href="board.html">📌 칠판 카드</a>
+  <a id="toClass" href="class.html">🏫 학급 관리</a>
   <button type="button" id="gear">⚙️ 설정</button>
 </header>
 <main>
@@ -228,10 +244,10 @@ label{display:block;font-size:14px;color:var(--sub);margin:8px 0 3px}
 </dialog>
 <div id="print"></div>
 <style id="page"></style>
-<script src="art.js?v=1798000332"></script>
-<script src="scene.js?v=1798000332"></script>
-<script src="upload.js?v=1798000332"></script>
-<script src="zentangle.js?v=1798000332"></script>
-<script src="app.js?v=1798000332"></script>
+<script src="art.js?v=1798001031"></script>
+<script src="scene.js?v=1798001031"></script>
+<script src="upload.js?v=1798001031"></script>
+<script src="zentangle.js?v=1798001031"></script>
+<script src="app.js?v=1798001031"></script>
 </body>
 </html>
