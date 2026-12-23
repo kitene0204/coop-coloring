@@ -26,6 +26,17 @@
   const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const toHex = a => '#' + a.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
   const mix = (a, b, t) => toHex(hex(a).map((v, i) => v + (hex(b)[i] - v) * t));
+  // 빨강·초록·금색 세 가지로 모은다. 흰색·살색·갈색·짙은 색은 그대로
+  function xmas(c) {
+    const [r, g, b] = hex(c), max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min, light = (max + min) / 510;
+    if (d < 40 || light > .84 || light < .2 || c.toLowerCase() === '#ffd9b8') return c;
+    const h = (60 * (max === r ? (g - b) / d : max === g ? (b - r) / d + 2 : (r - g) / d + 4) + 360) % 360;
+    if (h >= 15 && h < 45 && light < .62 && d < 130) return c;
+    if (h >= 20 && h < 70) return '#d4a017';
+    if (h >= 70 && h < 250) return light > .6 ? '#2e8b57' : '#146b3a';
+    return light > .72 ? '#e5757c' : '#c1121f';
+  }
+
   const PALETTES = [
     { name: '선명하게', fx: c => c, sky: t => t.sky, ground: t => t.ground },
     { name: '파스텔', fx: c => mix(c, '#ffffff', .45), sky: t => mix(t.sky, '#ffffff', .65), ground: t => mix(t.ground, '#ffffff', .5) },
@@ -33,6 +44,7 @@
     { name: '분홍 노을', fx: c => mix(c, '#ff70a6', .25), sky: () => '#ffc2d1', ground: () => '#ffe5ec' },
     { name: '시원한 파랑', fx: c => mix(c, '#3a86ff', .35), sky: () => '#7fb0ee', ground: () => '#dcebff' },
     { name: '별밤', fx: c => c, sky: () => '#141236', ground: () => '#7bdff2' },
+    { name: '정통 크리스마스', fx: c => xmas(c), sky: () => '#0f3d2e', ground: () => '#fdfaf3' },
   ];
 
   const LEVELS = {
