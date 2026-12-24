@@ -274,7 +274,17 @@
   $('replay').onclick = puzzle;
   $('srcVintage').onclick = () => { source = 'vintage'; puzzle(); };
   $('srcNow').onclick = () => { source = 'now'; puzzle(); };
-  $('howBtn').addEventListener('click', () => { source = state.theme === 'christmas' ? 'vintage' : 'now'; tab(false); });
+  // 옆으로 붙이기와 아래로 붙이기를 번갈아 보여 준다. 숨겼다 보이면 움직임이 처음부터 다시 시작된다
+  let dirTimer;
+  const showDir = down => {
+    $('animH').toggleAttribute('hidden', down); $('animV').toggleAttribute('hidden', !down);
+    $('dirH').setAttribute('aria-pressed', !down); $('dirV').setAttribute('aria-pressed', down);
+    clearTimeout(dirTimer);
+    dirTimer = setTimeout(() => showDir(!down), 8000);
+  };
+  $('dirH').addEventListener('click', () => showDir(false));
+  $('dirV').addEventListener('click', () => showDir(true));
+  $('howBtn').addEventListener('click', () => { showDir(false); source = state.theme === 'christmas' ? 'vintage' : 'now'; tab(false); });
   $('vintageBtn').onclick = () => $('bigDlg').showModal();
   $('closeBig').onclick = () => $('bigDlg').close();
   $('bigDlg').onclick = e => { if (e.target !== $('bigDlg').querySelector('img')) $('bigDlg').close(); };
