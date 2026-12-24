@@ -275,20 +275,31 @@
   $('srcVintage').onclick = () => { source = 'vintage'; puzzle(); };
   $('srcNow').onclick = () => { source = 'now'; puzzle(); };
   // 우리 그림 예시, 옆으로, 아래로. 옆·아래는 번갈아 보여 주고, 숨겼다 보이면 처음부터 다시 움직인다
-  let dirTimer;
+  let dirTimer, grid = null, mode_ = 'ex';
   const showDir = mode => {
+    mode_ = mode;
     clearTimeout(dirTimer);
     for (const [key, id] of [['ex', 'Ex'], ['h', 'H'], ['v', 'V']]) {
-      $('anim' + id).toggleAttribute('hidden', key !== mode);
+      $('anim' + id).toggleAttribute('hidden', key !== (mode === 'all' ? 'ex' : mode));
       $('dir' + id).setAttribute('aria-pressed', key === mode);
     }
-    if (mode === 'ex') CutDemo.start($('animEx'), 'vintage.jpg');
+    $('dirAll').setAttribute('aria-pressed', mode === 'all');
+    // 예시 그림은 몇 장인지 먼저 물어보고 재생한다
+    const ask = (mode === 'ex' || mode === 'all') && !grid;
+    $('askBox').hidden = !ask;
+    if (ask) { $('animEx').toggleAttribute('hidden', true); CutDemo.stop(); }
+    else if (mode === 'ex' || mode === 'all') CutDemo.start($('animEx'), 'vintage.jpg', mode === 'all', ...grid);
     else { CutDemo.stop(); dirTimer = setTimeout(() => showDir(mode === 'h' ? 'v' : 'h'), 8000); }
   };
-  $('dirEx').addEventListener('click', () => showDir('ex'));
+  $('dirEx').addEventListener('click', () => { grid = null; showDir('ex'); });
+  $('askBox').addEventListener('click', e => {
+    const b = e.target.closest('[data-grid]');
+    if (b) { grid = b.dataset.grid.split('x').map(Number); showDir(mode_); }
+  });
+  $('dirAll').addEventListener('click', () => showDir('all'));
   $('dirH').addEventListener('click', () => showDir('h'));
   $('dirV').addEventListener('click', () => showDir('v'));
-  const openHow = () => { source = state.theme === 'christmas' ? 'vintage' : 'now'; tab(false); showDir('ex'); };
+  const openHow = () => { source = state.theme === 'christmas' ? 'vintage' : 'now'; tab(false); grid = null; showDir('ex'); };
   $('howBtn').addEventListener('click', openHow);
   $('vintageCut').onclick = () => { $('howDlg').showModal(); openHow(); };
   $('howDlg').addEventListener('close', () => { clearTimeout(dirTimer); CutDemo.stop(); });

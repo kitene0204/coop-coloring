@@ -87,6 +87,8 @@ label{display:block;font-size:14px;color:var(--sub);margin:8px 0 3px}
 @keyframes aC3{0%{opacity:0}72%,100%{opacity:1}}
 #howDlg .anim{height:56vh}
 #howDlg .anim[hidden]{display:none}
+#askBox p{font-size:clamp(22px,4vh,40px);margin:4vh 0 2vh}#askBox .chips{justify-content:center}#askBox button{font-size:clamp(18px,3vh,30px);padding:14px 22px}#askBox small{font-size:.65em;opacity:.7}
+#askBox button[data-grid="5x4"]{border-color:var(--point);border-width:3px}
 .v-scissors{animation:vScissors 8s linear infinite}
 .v-waste{animation:vWaste 8s ease-in infinite}
 .v-sheet{animation:vSheet 8s ease-in-out infinite}
@@ -145,7 +147,7 @@ label{display:block;font-size:14px;color:var(--sub);margin:8px 0 3px}
 @font-face { font-family: 'CookieRun'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.0/CookieRunOTF-Black00.woff') format('woff'); font-weight: 900; font-display: swap; }
 </style>
 <style id="ui-mix">
-@font-face{font-family:"SymFix";src:local("Malgun Gothic"),local("Segoe UI Symbol");unicode-range:U+2190-2195,U+2460-2473,U+25B6,U+25C0}
+@font-face{font-family:"SymFix";src:local("Malgun Gothic"),local("Segoe UI Symbol");unicode-range:U+00D7,U+2190-2195,U+2460-2473,U+25B6,U+25C0}
 body{font-family:"SymFix","GmarketSansMedium","Malgun Gothic",sans-serif}
 header a#home,header a.home{font-family:"SymFix","MaplestoryOTFBold","Malgun Gothic",sans-serif}
 h2,button,header a:not(#home):not(.home),.back{font-family:"SymFix","Cafe24Ssurround","Malgun Gothic",sans-serif}
@@ -239,10 +241,12 @@ button.print,#howBtn{font-family:"SymFix","CookieRun","Malgun Gothic",sans-serif
   <div id="cutPane">
       <div class="chips" style="justify-content:center">
         <button type="button" id="dirEx" aria-pressed="true">🎄 우리 그림으로</button>
+        <button type="button" id="dirAll" aria-pressed="false">✂️ 번호별 자를 곳</button>
         <button type="button" id="dirH" aria-pressed="false">↔ 옆으로 붙이기</button>
         <button type="button" id="dirV" aria-pressed="false">↕ 아래로 붙이기</button>
       </div>
-      <svg id="animEx" class="howpic anim" role="img" aria-label="우리 반 색칠 예시 그림 여섯 장의 여백을 자르고 겹쳐 붙이는 움직이는 그림" font-family="Jua, Malgun Gothic, sans-serif"></svg>
+      <div id="askBox" hidden><p>몇 장으로 나눴나요?</p><div class="chips"><button type="button" data-grid="3x2">6장 <small>가로 3 × 세로 2</small></button><button type="button" data-grid="3x3">9장 <small>가로 3 × 세로 3</small></button><button type="button" data-grid="4x3">12장 <small>가로 4 × 세로 3</small></button><button type="button" data-grid="4x4">16장 <small>가로 4 × 세로 4</small></button><button type="button" data-grid="5x4">20장 <small>가로 5 × 세로 4</small> ⭐ 우리 반</button><button type="button" data-grid="6x4">24장 <small>가로 6 × 세로 4</small></button></div></div>
+      <svg id="animEx" class="howpic anim" role="img" aria-label="우리 반 색칠 나눈 장수만큼의 예시 그림 여백을 자르고 겹쳐 붙이는 움직이는 그림" font-family="Jua, Malgun Gothic, sans-serif"></svg>
       <svg id="animH" hidden class="howpic anim" viewBox="20 0 290 150" role="img" aria-label="2번 종이의 왼쪽 여백을 가위로 자르고 1번 종이 위에 겹쳐 붙이는 움직이는 그림"><g font-family="Jua, Malgun Gothic, sans-serif" fill="#222"><rect x="40" y="26" width="120" height="86" fill="#fff" stroke="#555" stroke-width="1.5"/><rect x="49" y="32" width="104" height="72" fill="#fdf0d5" stroke="#999"/><path d="M153,38 a22,22 0 0 0 0,44Z" fill="#ffd23f" stroke="#222" stroke-width="1.6"/><circle cx="145" cy="54" r="2.6"/><path d="M143,67 q4,5 10,5" fill="none" stroke="#222" stroke-width="1.8"/><text x="90" y="76" font-size="22" text-anchor="middle">1</text><g class="a-sheet"><rect x="181" y="26" width="111" height="86" fill="#fff" stroke="#555" stroke-width="1.5"/><rect x="181" y="32" width="104" height="72" fill="#fdf0d5" stroke="#999"/><path d="M181,38 a22,22 0 0 1 0,44Z" fill="#ffd23f" stroke="#222" stroke-width="1.6"/><circle cx="189" cy="54" r="2.6"/><path d="M181,72 q6,0 10,-5" fill="none" stroke="#222" stroke-width="1.8"/><text x="240" y="76" font-size="22" text-anchor="middle">2</text></g><g class="a-waste"><rect x="172" y="26" width="9" height="86" fill="#ff8a8a" stroke="#d00" stroke-width=".8"/></g><path class="a-line" d="M181,22 V118" stroke="#d00" stroke-width="2.2" stroke-dasharray="6 4" fill="none"/><g class="a-scissors"><text x="181" y="22" font-size="24" text-anchor="middle" transform="rotate(90 181 14)">✂️</text></g><g font-size="17" text-anchor="middle"><text class="c1" x="166" y="140" fill="#d00">① 빨간 부분을 싹둑!</text><text class="c2" x="166" y="140">② 1번 위로 겹쳐요</text><text class="c3" x="166" y="140" fill="#1a7f4b">③ 착! 그림이 이어졌어요 🎉</text></g></g></svg>
       <svg id="animV" hidden class="howpic anim" viewBox="0 0 290 216" role="img" aria-label="아랫줄 종이의 위쪽 여백을 가위로 자르고 윗줄 종이 아래에 겹쳐 붙이는 움직이는 그림"><g font-family="Jua, Malgun Gothic, sans-serif" fill="#222"><rect x="85" y="8" width="120" height="82" fill="#fff" stroke="#555" stroke-width="1.5"/><rect x="94" y="14" width="102" height="68" fill="#fdf0d5" stroke="#999"/><path d="M123,82 a22,22 0 0 1 44,0Z" fill="#ffd23f" stroke="#222" stroke-width="1.6"/><circle cx="137" cy="72" r="2.6"/><circle cx="153" cy="72" r="2.6"/><text x="145" y="44" font-size="20" text-anchor="middle">윗줄</text><g class="v-sheet"><rect x="85" y="106" width="120" height="82" fill="#fff" stroke="#555" stroke-width="1.5"/><rect x="94" y="106" width="102" height="70" fill="#fdf0d5" stroke="#999"/><path d="M123,106 a22,22 0 0 0 44,0Z" fill="#ffd23f" stroke="#222" stroke-width="1.6"/><path d="M136,115 q9,8 18,0" fill="none" stroke="#222" stroke-width="1.8"/><text x="145" y="155" font-size="20" text-anchor="middle">아랫줄</text></g><g class="v-waste"><rect x="85" y="97" width="120" height="9" fill="#ff8a8a" stroke="#d00" stroke-width=".8"/></g><path class="a-line" d="M76,106 H214" stroke="#d00" stroke-width="2.2" stroke-dasharray="6 4" fill="none"/><g class="v-scissors"><text x="78" y="114" font-size="24" text-anchor="middle">✂️</text></g><g font-size="17" text-anchor="middle"><text class="c1" x="145" y="208" fill="#d00">① 위쪽 빨간 부분을 싹둑!</text><text class="c2" x="145" y="208">② 윗줄 아래에 겹쳐요</text><text class="c3" x="145" y="208" fill="#1a7f4b">③ 착! 위아래도 이어졌어요 🎉</text></g></g></svg>
       <div id="howpic" hidden><svg class="howpic" viewBox="0 0 300 140" role="img" aria-label="2번 종이의 왼쪽 여백을 잘라 1번 종이 위에 겹쳐 붙이는 그림"><g font-family="Jua, Malgun Gothic, sans-serif" fill="#222"><rect x="8" y="24" width="120" height="86" fill="#fff" stroke="#555" stroke-width="1.5"/><rect x="17" y="32" width="104" height="65" fill="#fdf0d5" stroke="#999"/><text x="69" y="72" font-size="20" text-anchor="middle">1</text><rect x="170" y="24" width="120" height="86" fill="#fff" stroke="#555" stroke-width="1.5"/><rect x="179" y="32" width="104" height="65" fill="#fdf0d5" stroke="#999"/><text x="231" y="72" font-size="20" text-anchor="middle">2</text><rect x="170" y="24" width="9" height="86" fill="#ff8a8a"/><path d="M179,20 v94" stroke="#d00" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/><text x="180" y="16" font-size="15" text-anchor="middle" fill="#d00">✂️ 빨간 부분을 잘라요</text><path d="M164,67 H138 M147,59 L137,67 L147,75" fill="none" stroke="#d00" stroke-width="3"/><text x="150" y="132" font-size="15" text-anchor="middle">1번 위에 겹쳐 붙이기</text></g></svg></div>
@@ -261,11 +265,11 @@ button.print,#howBtn{font-family:"SymFix","CookieRun","Malgun Gothic",sans-serif
 </dialog>
 <div id="print"></div>
 <style id="page"></style>
-<script src="art.js?v=1798071981"></script>
-<script src="scene.js?v=1798071981"></script>
-<script src="upload.js?v=1798071981"></script>
-<script src="zentangle.js?v=1798071981"></script>
-<script src="cutdemo.js?v=1798071981"></script>
-<script src="app.js?v=1798071981"></script>
+<script src="art.js?v=1798072104"></script>
+<script src="scene.js?v=1798072104"></script>
+<script src="upload.js?v=1798072104"></script>
+<script src="zentangle.js?v=1798072104"></script>
+<script src="cutdemo.js?v=1798072104"></script>
+<script src="app.js?v=1798072104"></script>
 </body>
 </html>
