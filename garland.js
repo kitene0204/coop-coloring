@@ -7,7 +7,7 @@
     vintage: [['#9b2226', '#f2e3c6'], ['#005f73', '#f2e3c6'], ['#ee9b00', '#fff8e7'], ['#557a2f', '#f2e3c6']],
     pastel: [['#ffc9c9', '#fff'], ['#ffe8a3', '#fff'], ['#c7ecc0', '#fff'], ['#bfdcff', '#fff'], ['#e3ccf5', '#fff']],
   };
-  const DEFAULT = { text: 'MERRY [X-]MAS [and] HAPPY NEW YEAR', shape: 'rect', color: 'none', font: 'Black Han Sans', per: '1', orient: 'p', holes: false, zen: '0', cut: 'cut', bg: 'on' };
+  const DEFAULT = { text: 'MERRY [X-]MAS [and] HAPPY NEW YEAR', shape: 'rect', color: 'none', font: 'Black Han Sans', per: '1', orient: 'p', holes: false, zen: '0', cut: 'cut', bg: 'on', edge: '1' };
   let state = { ...DEFAULT };
   try { Object.assign(state, JSON.parse(localStorage.getItem(KEY))); } catch { }
 
@@ -44,7 +44,7 @@
     const plain = state.color === 'none';
     const zen = plain && +state.zen ? ZEN.one(i, +state.zen) : null;
     // 선을 두 배로 긋고 그 위를 채우면 글꼴 안쪽의 겹친 선이 보이지 않는다
-    const glyph = `<text x="${x}" y="${y}" font-size="${100 * k}" font-family="'${state.font}','Malgun Gothic'" fill="${zen ? `url(#${zen.id})` : plain ? '#fff' : off ? (bg.startsWith('#fdf') ? fg : bg) : fg}" stroke="#111" stroke-width="${plain ? 3.6 : 2.4}" stroke-linejoin="round" paint-order="stroke">${esc}</text>`;
+    const glyph = `<text x="${x}" y="${y}" font-size="${100 * k}" font-family="'${state.font}','Malgun Gothic'" fill="${zen ? `url(#${zen.id})` : plain ? '#fff' : off ? (bg.startsWith('#fdf') ? fg : bg) : fg}" stroke="#111" stroke-width="${(plain ? 3.6 : 2.4) * (+state.edge || 1)}" stroke-linejoin="round" paint-order="stroke">${esc}</text>`;
     const holes = state.holes ? [w * .09, w * .91].map(cx => `<circle cx="${cx}" cy="8" r="3" fill="#fff" stroke="#111" stroke-width=".6"/>`).join('') : '';
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}mm" height="${h}mm">` +
       (zen ? zen.def : '') +
@@ -111,7 +111,7 @@
     $('print').innerHTML = pages.map(p => `<section class="sheet">${p}</section>`).join('');
   }
 
-  ['text', 'shape', 'color', 'font', 'orient', 'per', 'holes', 'zen', 'cut', 'bg'].forEach(k => {
+  ['text', 'shape', 'color', 'font', 'orient', 'per', 'holes', 'zen', 'cut', 'bg', 'edge'].forEach(k => {
     const el = $(k), prop = el.type === 'checkbox' ? 'checked' : 'value';
     el[prop] = state[k];
     el.addEventListener('input', () => { state[k] = el[prop]; update(); });
