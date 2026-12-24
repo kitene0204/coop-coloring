@@ -260,14 +260,16 @@
       { duration: 600, delay: i * step, easing: 'cubic-bezier(.2,.8,.3,1.2)', fill: 'both' }));
     $('doneMsg').textContent = `${c * r}장이 한 장씩 붙어요…`;
     clearTimeout(doneTimer);
-    doneTimer = setTimeout(() => { box.classList.add('done'); $('doneMsg').textContent = '🎉 짠! 우리 반 협동화 완성!'; }, c * r * step + 700);
+    doneTimer = setTimeout(() => { box.classList.add('done'); $('doneMsg').textContent = '🎉 짠! 우리 반 협동화 완성!';
+      doneTimer = setTimeout(puzzle, 4000);   // 4초 보여 주고 처음부터 다시
+    }, c * r * step + 700);
     $('srcVintage').setAttribute('aria-pressed', vintage);
     $('srcNow').setAttribute('aria-pressed', !vintage);
   }
   function tab(done) {
     $('cutPane').hidden = done; $('donePane').hidden = !done;
     $('tabCut').setAttribute('aria-pressed', !done); $('tabDone').setAttribute('aria-pressed', done);
-    if (done) puzzle();
+    if (done) puzzle(); else clearTimeout(doneTimer);
   }
   $('tabCut').onclick = () => tab(false);
   $('tabDone').onclick = () => tab(true);
@@ -302,7 +304,7 @@
   const openHow = () => { source = state.theme === 'christmas' ? 'vintage' : 'now'; tab(false); grid = null; showDir('ex'); };
   $('howBtn').addEventListener('click', openHow);
   $('vintageCut').onclick = () => { $('howDlg').showModal(); openHow(); };
-  $('howDlg').addEventListener('close', () => { clearTimeout(dirTimer); CutDemo.stop(); });
+  $('howDlg').addEventListener('close', () => { clearTimeout(dirTimer); clearTimeout(doneTimer); CutDemo.stop(); });
   $('vintageBtn').onclick = () => $('bigDlg').showModal();
   $('closeBig').onclick = () => $('bigDlg').close();
   $('bigDlg').onclick = e => { if (e.target !== $('bigDlg').querySelector('img')) $('bigDlg').close(); };
