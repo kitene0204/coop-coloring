@@ -274,17 +274,24 @@
   $('replay').onclick = puzzle;
   $('srcVintage').onclick = () => { source = 'vintage'; puzzle(); };
   $('srcNow').onclick = () => { source = 'now'; puzzle(); };
-  // 옆으로 붙이기와 아래로 붙이기를 번갈아 보여 준다. 숨겼다 보이면 움직임이 처음부터 다시 시작된다
+  // 우리 그림 예시, 옆으로, 아래로. 옆·아래는 번갈아 보여 주고, 숨겼다 보이면 처음부터 다시 움직인다
   let dirTimer;
-  const showDir = down => {
-    $('animH').toggleAttribute('hidden', down); $('animV').toggleAttribute('hidden', !down);
-    $('dirH').setAttribute('aria-pressed', !down); $('dirV').setAttribute('aria-pressed', down);
+  const showDir = mode => {
     clearTimeout(dirTimer);
-    dirTimer = setTimeout(() => showDir(!down), 8000);
+    for (const [key, id] of [['ex', 'Ex'], ['h', 'H'], ['v', 'V']]) {
+      $('anim' + id).toggleAttribute('hidden', key !== mode);
+      $('dir' + id).setAttribute('aria-pressed', key === mode);
+    }
+    if (mode === 'ex') CutDemo.start($('animEx'), 'vintage.jpg');
+    else { CutDemo.stop(); dirTimer = setTimeout(() => showDir(mode === 'h' ? 'v' : 'h'), 8000); }
   };
-  $('dirH').addEventListener('click', () => showDir(false));
-  $('dirV').addEventListener('click', () => showDir(true));
-  $('howBtn').addEventListener('click', () => { showDir(false); source = state.theme === 'christmas' ? 'vintage' : 'now'; tab(false); });
+  $('dirEx').addEventListener('click', () => showDir('ex'));
+  $('dirH').addEventListener('click', () => showDir('h'));
+  $('dirV').addEventListener('click', () => showDir('v'));
+  const openHow = () => { source = state.theme === 'christmas' ? 'vintage' : 'now'; tab(false); showDir('ex'); };
+  $('howBtn').addEventListener('click', openHow);
+  $('vintageCut').onclick = () => { $('howDlg').showModal(); openHow(); };
+  $('howDlg').addEventListener('close', () => { clearTimeout(dirTimer); CutDemo.stop(); });
   $('vintageBtn').onclick = () => $('bigDlg').showModal();
   $('closeBig').onclick = () => $('bigDlg').close();
   $('bigDlg').onclick = e => { if (e.target !== $('bigDlg').querySelector('img')) $('bigDlg').close(); };
