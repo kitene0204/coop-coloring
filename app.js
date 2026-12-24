@@ -234,7 +234,6 @@
   $('printBtn').onclick = () => doPrint(false);
   $('printColor').onclick = () => doPrint(true);
   $('save').onclick = savePng;
-  $('home').onclick = e => { e.preventDefault(); state.theme = 'christmas'; state.view = state.palette = 2; state.title = state.sub = null; state.seed = 0; render(); window.scrollTo(0, 0); };
 
   window.APP = { state, render, scene, svg, doPrint };   // 점검용
   $('gear').onclick = () => $('settings').showModal();

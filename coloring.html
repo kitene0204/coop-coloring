@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>협동화 · 뚝딱 교실꾸미기</title>
+<meta name="description" content="협동화·가랜드·이름표·편지지·칠판 카드·학급 관리표를 골라 바로 인쇄하는 교실 꾸미기 도구예요.">
+<meta name="theme-color" content="#ff6b6b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="뚝딱 교실꾸미기">
+<meta property="og:title" content="뚝딱 교실꾸미기">
+<meta property="og:description" content="협동화·가랜드·이름표·편지지·칠판 카드·학급 관리표를 골라 바로 인쇄하는 교실 꾸미기 도구예요.">
+<meta property="og:url" content="https://kitene0204.github.io/coop-coloring/coloring.html">
+<meta property="og:image" content="https://kitene0204.github.io/coop-coloring/og-image.png?v=1798000629">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8ef;--card:#fff;--ink:#3b2f4a;--sub:#7d7290;--point:#ff6b6b;--point2:#4d9de0;--line:#eadfce}
+:root[data-theme="spring"]{--bg:#FBF8CC;--glow:#FDE4CF;--glow2:#CFBAF0;--ink:#3D2B63;--sub:#675780;--point2:#7B5BB8;--card:#FFFBF2;--line:#F2CDB0;--point:#B03A55}
+:root[data-theme="summer"]{--bg:#FAEB95;--glow:#FFF3BF;--glow2:#90DCCA;--ink:#3B2420;--sub:#66473A;--point2:#E65747;--card:#FFFDF2;--line:#F5C46B;--point:#B0362A}
+:root[data-theme="forest"]{--bg:#DCEFC4;--glow:#E9F6D9;--glow2:#64B37C;--ink:#14301B;--sub:#3C5A43;--point2:#457A4C;--card:#FBFEF6;--line:#93D486;--point:#457A4C}
+:root[data-theme="sea"]{--bg:#F0EFE0;--glow:#E2F1F1;--glow2:#A9C6E6;--ink:#16223F;--sub:#47546F;--point2:#4688BD;--card:#FFFEF8;--line:#83D7EA;--point:#304B8E}
+:root[data-theme="sunset"]{--bg:#FFE9A9;--glow:#FFF3CF;--glow2:#73A5CA;--ink:#35200F;--sub:#63461F;--point2:#C85A0A;--card:#FFFCF1;--line:#FFCB56;--point:#A44A00}
+:root[data-theme="ocean"]{--bg:#F6E7BC;--glow:#FBF1D3;--glow2:#0992C2;--ink:#06153A;--sub:#35456B;--point2:#0992C2;--card:#FFFCF0;--line:#0AC4E0;--point:#0B2D72}
+*{box-sizing:border-box}
+:root[data-theme] body{background-image:radial-gradient(circle at 10% 0,var(--glow) 0,transparent 40%),radial-gradient(circle at 100% 20%,color-mix(in srgb,var(--glow2) 55%,transparent) 0,transparent 35%)}
+header a#toRecycle,header a#toClass,header a#toBoard,header a#toLetter,header a#toTag{font-size:16px;border:2px solid var(--point2);color:var(--point2);background:var(--card);border-radius:12px;padding:7px 12px}
+header a#toColoring{margin-left:auto;font-size:16px;border:2px solid var(--point2);background:var(--point2);color:var(--card);border-radius:12px;padding:7px 12px}
+header a#toGarland{font-size:16px;border:2px solid var(--point);color:var(--point);background:var(--card);border-radius:12px;padding:7px 12px}
+dialog{border:2px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);padding:18px;width:min(380px,92vw)}
+dialog::backdrop{background:#0006}
+.themes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.themes span{display:flex;height:26px;border-radius:8px;overflow:hidden;margin-bottom:6px}.themes i{flex:1}
+.themes button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:var(--point2);box-shadow:0 0 0 2px var(--point2)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"CookieRun","Malgun Gothic",sans-serif}
+header{flex-wrap:wrap;display:flex;align-items:center;gap:10px;padding:14px 20px}
+header a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-size:26px}
+header img{width:38px;height:38px}
+header span{color:var(--sub);font-size:15px}
+main{display:grid;grid-template-columns:360px 1fr;gap:18px;padding:0 20px 30px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:14px}
+h2{font-size:17px;font-weight:400;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 11px;cursor:pointer}
+button:hover{border-color:var(--point2)}
+button[aria-pressed=true]{background:var(--point2);border-color:var(--point2);color:#fff}
+select,input[type=text],input[type=number],textarea{width:100%;border:2px solid var(--line);border-radius:10px;padding:6px 8px;background:#fff}
+label{display:block;font-size:14px;color:var(--sub);margin:8px 0 3px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.check{display:flex;align-items:center;gap:8px;color:var(--ink);margin-top:8px}
+.info{font-size:14px;color:var(--sub);margin:8px 0 0;line-height:1.5}
+.howpic{width:100%;height:auto;margin-bottom:8px}
+#recs{display:grid;gap:6px;margin-top:8px}
+#recs button{display:flex;align-items:center;gap:12px;text-align:left;font-size:14px;line-height:1.45}
+#recs button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--point2)}
+#recs small{color:var(--sub);font-size:12px}
+.mini{display:grid;grid-auto-rows:1fr;gap:1px;flex:none;margin:0 auto}.mini i{background:var(--point2);opacity:.55;border-radius:1px}
+#recs .txt{flex:1}
+#howBtn{display:block;margin:0 auto 10px;font-size:19px;padding:10px 26px;border-color:var(--point);color:var(--point)}
+#howDlg{width:96vw;max-width:96vw;height:94vh;max-height:94vh;text-align:center;padding:2vh 2vw}
+#howDlg h2{font-size:clamp(24px,4.5vh,52px);margin:0 0 1vh}
+#howDlg .howpic{width:100%;height:50vh}
+#howDlg .how{font-size:clamp(18px,3.4vh,40px);line-height:1.5;display:inline-block;text-align:left;margin:1vh 0}
+#howDlg .minor{display:block;font-size:22px}
+.a-scissors{animation:aScissors 8s linear infinite}
+.a-waste{animation:aWaste 8s ease-in infinite}
+.a-line{animation:aLine 8s linear infinite}
+.a-sheet{animation:aSheet 8s ease-in-out infinite}
+.c1{animation:aC1 8s step-end infinite}.c2{animation:aC2 8s step-end infinite}.c3{animation:aC3 8s step-end infinite}
+@keyframes aScissors{0%,8%{transform:translateY(0);opacity:1}36%{transform:translateY(100px);opacity:1}40%,100%{transform:translateY(100px);opacity:0}}
+@keyframes aWaste{0%,37%{transform:translate(0,0);opacity:1}50%,100%{transform:translate(-14px,40px);opacity:0}}
+@keyframes aLine{0%,37%{opacity:1}45%,100%{opacity:0}}
+@keyframes aSheet{0%,52%{transform:translateX(0)}72%,100%{transform:translateX(-28px)}}
+@keyframes aC1{0%{opacity:1}50%,100%{opacity:0}}
+@keyframes aC2{0%{opacity:0}50%{opacity:1}72%,100%{opacity:0}}
+@keyframes aC3{0%{opacity:0}72%,100%{opacity:1}}
+#howDlg .anim{height:56vh}
+#vintageBtn{display:block;width:100%;padding:6px}#vintageBtn img{display:block;width:100%;border-radius:8px}
+#bigDlg{width:96vw;max-width:96vw;max-height:96vh;padding:12px;text-align:center}#bigDlg img{display:block;max-width:100%;max-height:82vh;margin:0 auto 8px;border-radius:8px}
+#puzzle{display:grid;gap:3px;margin:1.5vh auto;transition:gap .8s}
+#puzzle.done{gap:0;box-shadow:0 8px 40px #0004}
+#puzzle svg{display:block;width:100%;height:100%;background:#fff}
+#doneMsg{font-size:clamp(20px,4vh,44px);margin:1vh 0}
+.how{margin:0;padding-left:20px;font-size:14px;line-height:1.7}
+.print{width:100%;background:var(--point);border-color:var(--point);color:#fff;font-size:20px;padding:12px;margin-bottom:8px}
+.print:hover{filter:brightness(1.05);border-color:var(--point)}
+.minor{width:100%;margin-bottom:6px}
+#stage{display:flex;justify-content:center;background:repeating-conic-gradient(#f3eadb 0 25%,#fbf4e8 0 50%) 0/28px 28px;border-radius:14px;padding:14px}
+#stage svg{width:100%;height:auto;max-height:72vh;background:#fff;box-shadow:0 6px 24px #0002}
+#thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+#thumbs button{padding:6px}
+#thumbs svg{width:100%;height:auto;display:block;border-radius:6px}
+#print{display:none}
+@media print{
+  dialog{display:none}
+  body{background:#fff}
+  header,main{display:none}
+  #print{display:block}
+  .sheet{position:relative;overflow:hidden;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet:last-child{break-after:auto}
+  .sheet .tile{position:absolute;left:8mm;top:6mm;outline:.3mm solid #999}
+  .sheet .tag{position:absolute;left:8mm;bottom:2mm;font-size:13pt;line-height:7mm}
+  .sheet .tag b{font-size:17pt;font-weight:400;margin-right:6mm}
+  .sheet .tag small{font-size:8pt;color:#777;margin-left:6mm}
+  .sheet h3{text-align:center;font-weight:400;font-size:17pt;margin:0;padding:8mm 0 4mm}
+  .sheet .guide{display:block;margin:0 auto}
+  .sheet .howpic{display:block;width:90mm;margin:3mm auto 0}
+  .sheet .cut-l,.sheet .cut-t{position:absolute;border:0 dashed #000}
+  .sheet .cut-l{left:7.6mm;top:0;bottom:0;border-left-width:.5mm}
+  .sheet .cut-t{top:5.6mm;left:0;right:0;border-top-width:.5mm}
+  .sheet .cut-l span,.sheet .cut-t span{position:absolute;font-size:11pt;line-height:1;white-space:nowrap}
+  .sheet .cut-l,.sheet .cut-t{background:repeating-linear-gradient(45deg,#bbb 0 .5mm,#fff .5mm 1.8mm);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet .cut-l{width:0;padding-left:7.6mm;left:0}
+  .sheet .cut-t{height:5.6mm;top:0;border-top-width:0;border-bottom-width:.5mm}
+  .sheet .cut-l span,.sheet .cut-t span{background:#fff;padding:.5mm;font-weight:700}
+  .sheet .cut-l span{left:1.2mm;top:50%;writing-mode:vertical-rl}
+  .sheet .cut-t span{left:50%;top:.6mm;font-size:9pt}
+  .sheet p{text-align:center;font-size:10pt;margin:4mm 8mm}
+}
+</style>
+<style id="ui-font">
+@import url('https://cdn.jsdelivr.net/npm/@noonnu/maplestory-otf-bold@0.1.0/index.css');
+@import url('https://cdn.jsdelivr.net/npm/@noonnu/gmarket-sans-medium@0.1.0/index.css');
+@import url('https://cdn.jsdelivr.net/npm/@noonnu/cafe24-ssurround@0.1.0/index.css');
+@font-face { font-family: 'CookieRun'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/CookieRun-Regular.woff') format('woff'); font-weight: normal; font-display: swap; }
+@font-face { font-family: 'CookieRun'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.0/CookieRunOTF-Bold00.woff') format('woff'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'CookieRun'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.0/CookieRunOTF-Black00.woff') format('woff'); font-weight: 900; font-display: swap; }
+</style>
+<style id="ui-mix">
+@font-face{font-family:"SymFix";src:local("Malgun Gothic"),local("Segoe UI Symbol");unicode-range:U+2460-2473,U+25B6,U+25C0}
+body{font-family:"SymFix","GmarketSansMedium","Malgun Gothic",sans-serif}
+header a#home,header a.home{font-family:"SymFix","MaplestoryOTFBold","Malgun Gothic",sans-serif}
+h2,button,header a:not(#home):not(.home),.back{font-family:"SymFix","Cafe24Ssurround","Malgun Gothic",sans-serif}
+button.print,#howBtn{font-family:"SymFix","CookieRun","Malgun Gothic",sans-serif}
+</style>
+</head>
+<body>
+<header>
+  <a href="./" id="home" title="첫 화면으로"><img src="favicon.svg" alt="">협동화</a>
+  <a id="toColoring" href="coloring.html" aria-current="page">🧩 협동화</a>
+  <a id="toGarland" href="garland.html">🎀 글자 가랜드</a>
+  <a id="toTag" href="nametag.html">🏷️ 사물함 이름표</a>
+  <a id="toLetter" href="letter.html">💌 편지지</a>
+  <a id="toBoard" href="board.html">📌 칠판 카드</a>
+  <a id="toClass" href="class.html">🏫 학급 관리</a>
+  <a id="toRecycle" href="recycle.html">♻️ 분리배출</a>
+  <button type="button" id="gear">⚙️ 설정</button>
+</header>
+<main>
+  <div>
+    <div class="card"><h2>① 주제</h2><div class="chips" id="themes"></div>
+      <div id="upBox" hidden>
+        <label>📷 그림 고르기 (이 컴퓨터 안에서만 써요)</label><input type="file" id="upFile" accept="image/*">
+        <label>인쇄 방식</label><select id="upMode"><option value="line">색칠용 선 그림으로 바꾸기</option><option value="orig">원본 그대로 (이미 선 그림이거나 컬러 인쇄)</option></select>
+        <label>선의 양</label><select id="upLevel"><option value="1">적게 (저학년)</option><option value="2">보통</option><option value="3">많이 (고학년)</option></select>
+        <label><input type="checkbox" id="upFill"> 종이에 꽉 채우기 (가장자리가 조금 잘려요)</label>
+      </div></div>
+    <div class="card"><h2>② 난이도</h2><div class="chips" id="levels"></div>
+      <div id="zenBox"><label>젠탱글 무늬 (칸 안에 무늬를 넣어요)</label><div class="chips" id="zens"></div></div>
+      <label>글자 (지우면 그림만)</label><input type="text" id="title" maxlength="24">
+      <label>아래 작은 글자 (학교·반 이름도 좋아요)</label><input type="text" id="sub" maxlength="24">
+      <button class="minor" id="shuffle" style="margin-top:10px">🔀 그림 배치 바꾸기</button>
+    </div>
+    <div class="card"><h2>③ 종이와 나누기</h2>
+      <div class="row"><div><label>종이 크기</label><select id="paper"></select></div>
+      <div><label>종이 방향</label><select id="orient"><option value="l">가로</option><option value="p">세로</option></select></div></div>
+      <label>우리 반 인원 → 알맞게 나누기 (아래 카드를 누르면 바로 적용)</label>
+      <div class="row"><input type="number" id="people" min="2" max="60" value="20"><button id="auto">✨ 알아서 추천</button></div>
+      <div id="recs"></div>
+      <div class="row"><div><label>가로 칸 수</label><input type="number" id="cols" min="1" max="10"></div>
+      <div><label>세로 줄 수</label><input type="number" id="rows" min="1" max="10"></div></div>
+      <p class="info" id="info"></p>
+    </div>
+    <div class="card"><h2>④ 인쇄</h2>
+      <label>이름 목록 (한 줄에 한 명, 비워 두면 빈칸)</label><textarea id="names" rows="3" placeholder="김하늘&#10;이바다"></textarea>
+      <label>일부만 다시 뽑기 (예: 3, 7-9 · 비우면 전체)</label><input type="text" id="only">
+      <label class="check"><input type="checkbox" id="guide" checked> 붙이는 순서 안내도 넣기</label>
+      <label class="check"><input type="checkbox" id="sample"> 색칠 예시 한 장 넣기 (컬러 프린터)</label>
+      <button class="print" id="printBtn" style="margin-top:12px">🖨️ 인쇄하기</button>
+      <button class="minor" id="printColor">🎨 완성 그림만 인쇄</button>
+      <button class="minor" id="save">💾 완성 그림 저장 (PNG)</button>
+      <p class="info">인쇄 창에서 <b>배율 100%(실제 크기)</b>, 여백 <b>없음</b>을 고르세요. PDF로 저장할 수도 있어요.</p>
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <div class="chips" style="justify-content:space-between;margin-bottom:10px">
+        <div class="chips" id="views"></div>
+        <label class="check" style="margin:0"><input type="checkbox" id="grid" checked> 나누는 선 보기</label>
+      </div>
+      <button type="button" id="howBtn">✂️ 붙이는 방법 보기</button>
+      <div id="stage"></div>
+    </div>
+    <div class="card"><h2>🎄 우리 반 색칠 예시 (누르면 크게)</h2>
+      <button type="button" id="vintageBtn"><img src="vintage.jpg" alt="따뜻한 빈티지 색으로 칠한 크리스마스 협동화 예시"></button>
+    </div>
+    <div class="card"><h2>완성 그림 예시 (누르면 크게)</h2><div id="thumbs"></div></div>
+  </div>
+</main>
+<dialog id="settings">
+  <h2>🎨 화면 색 고르기</h2>
+  <div class="themes" id="uiThemes"></div>
+  <button type="button" class="minor" id="closeSettings">닫기</button>
+</dialog>
+<dialog id="howDlg">
+  <h2>✂️ 붙이는 방법</h2>
+  <div class="chips" style="justify-content:center;margin-bottom:8px">
+    <button type="button" id="tabCut" aria-pressed="true">✂️ 자르고 붙이기</button>
+    <button type="button" id="tabDone">🧩 다 붙이면?</button>
+  </div>
+  <div id="donePane" hidden>
+    <div class="chips" style="justify-content:center">
+      <button type="button" id="srcVintage">🎄 빈티지 예시</button>
+      <button type="button" id="srcNow">지금 고른 그림</button>
+      <button type="button" id="replay">🔁 다시 보기</button>
+    </div>
+    <div id="puzzle"></div>
+    <p id="doneMsg">한 장씩 붙어요…</p>
+  </div>
+  <div id="cutPane">
+      <svg class="howpic anim" viewBox="20 0 290 150" role="img" aria-label="2번 종이의 왼쪽 여백을 가위로 자르고 1번 종이 위에 겹쳐 붙이는 움직이는 그림"><g font-family="Jua, Malgun Gothic, sans-serif" fill="#222"><rect x="40" y="26" width="120" height="86" fill="#fff" stroke="#555" stroke-width="1.5"/><rect x="49" y="32" width="104" height="72" fill="#fdf0d5" stroke="#999"/><path d="M153,38 a22,22 0 0 0 0,44Z" fill="#ffd23f" stroke="#222" stroke-width="1.6"/><circle cx="145" cy="54" r="2.6"/><path d="M143,67 q4,5 10,5" fill="none" stroke="#222" stroke-width="1.8"/><text x="90" y="76" font-size="22" text-anchor="middle">1</text><g class="a-sheet"><rect x="181" y="26" width="111" height="86" fill="#fff" stroke="#555" stroke-width="1.5"/><rect x="181" y="32" width="104" height="72" fill="#fdf0d5" stroke="#999"/><path d="M181,38 a22,22 0 0 1 0,44Z" fill="#ffd23f" stroke="#222" stroke-width="1.6"/><circle cx="189" cy="54" r="2.6"/><path d="M181,72 q6,0 10,-5" fill="none" stroke="#222" stroke-width="1.8"/><text x="240" y="76" font-size="22" text-anchor="middle">2</text></g><g class="a-waste"><rect x="172" y="26" width="9" height="86" fill="#ff8a8a" stroke="#d00" stroke-width=".8"/></g><path class="a-line" d="M181,22 V118" stroke="#d00" stroke-width="2.2" stroke-dasharray="6 4" fill="none"/><g class="a-scissors"><text x="181" y="22" font-size="24" text-anchor="middle" transform="rotate(90 181 14)">✂️</text></g><g font-size="17" text-anchor="middle"><text class="c1" x="166" y="140" fill="#d00">① 빨간 부분을 싹둑!</text><text class="c2" x="166" y="140">② 1번 위로 겹쳐요</text><text class="c3" x="166" y="140" fill="#1a7f4b">③ 착! 그림이 이어졌어요 🎉</text></g></g></svg>
+      <div id="howpic" hidden><svg class="howpic" viewBox="0 0 300 140" role="img" aria-label="2번 종이의 왼쪽 여백을 잘라 1번 종이 위에 겹쳐 붙이는 그림"><g font-family="Jua, Malgun Gothic, sans-serif" fill="#222"><rect x="8" y="24" width="120" height="86" fill="#fff" stroke="#555" stroke-width="1.5"/><rect x="17" y="32" width="104" height="65" fill="#fdf0d5" stroke="#999"/><text x="69" y="72" font-size="20" text-anchor="middle">1</text><rect x="170" y="24" width="120" height="86" fill="#fff" stroke="#555" stroke-width="1.5"/><rect x="179" y="32" width="104" height="65" fill="#fdf0d5" stroke="#999"/><text x="231" y="72" font-size="20" text-anchor="middle">2</text><rect x="170" y="24" width="9" height="86" fill="#ff8a8a"/><path d="M179,20 v94" stroke="#d00" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/><text x="180" y="16" font-size="15" text-anchor="middle" fill="#d00">✂️ 빨간 부분을 잘라요</text><path d="M164,67 H138 M147,59 L137,67 L147,75" fill="none" stroke="#d00" stroke-width="3"/><text x="150" y="132" font-size="15" text-anchor="middle">1번 위에 겹쳐 붙이기</text></g></svg></div>
+      <ol class="how">
+        <li>색칠을 다 한 뒤, 붙이기 직전에 잘라요.</li>
+        <li><b>왼쪽·위쪽 여백만</b> 회색 선을 따라 잘라요. 첫 줄의 위쪽과 첫 칸의 왼쪽은 안 잘라도 돼요.</li>
+        <li>1번부터 왼쪽→오른쪽, 위→아래 순서로, 앞 종이의 여백 위에 <b>겹쳐서</b> 붙여요.</li>
+        <li>아래 번호·이름은 가려지니 뒷면에도 번호를 적어요.</li>
+      </ol>
+  </div>
+  <button type="button" class="minor" id="closeHow" style="margin-top:12px">닫기</button>
+</dialog>
+<dialog id="bigDlg">
+  <img src="vintage.jpg" alt="따뜻한 빈티지 색칠 예시 크게 보기">
+  <button type="button" class="minor" id="closeBig">닫기</button>
+</dialog>
+<div id="print"></div>
+<style id="page"></style>
+<script src="art.js?v=1798070494"></script>
+<script src="scene.js?v=1798070494"></script>
+<script src="upload.js?v=1798070494"></script>
+<script src="zentangle.js?v=1798070494"></script>
+<script src="app.js?v=1798070494"></script>
+</body>
+</html>
